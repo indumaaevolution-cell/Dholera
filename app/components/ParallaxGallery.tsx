@@ -40,15 +40,14 @@ export default function ParallaxGallery({ slides = defaultSlides, showFeaturedHe
     const panels = Array.from(section.querySelectorAll<HTMLDivElement>(".pg-panel"));
     const inners = Array.from(section.querySelectorAll<HTMLDivElement>(".pg-inner"));
 
-    // Set outer height from actual sticky height — always in sync
     const updateHeight = () => {
       const h = sticky.offsetHeight;
       section.style.height = `${totalPanels * h}px`;
     };
 
     const onScroll = () => {
-      const h      = sticky.offsetHeight;
-      const stepPx = h;
+      const h       = sticky.offsetHeight;
+      const stepPx  = h;
       const scrolled = window.scrollY - section.offsetTop;
 
       panels.forEach((panel, i) => {
