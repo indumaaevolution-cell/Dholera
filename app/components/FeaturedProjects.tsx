@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react';
 import Image from 'next/image';
 
-const TOTAL = 3; // Greenz → FEATURED heading → Earth-2
+const TOTAL = 2; // FEATURED heading → Earth-2
 const EASE_POWER = 2;
 
 function easeInOut(t: number): number {
@@ -30,8 +30,8 @@ export default function FeaturedProjects() {
     };
 
     const onScroll = () => {
-      const h       = sticky.offsetHeight;
-      const stepPx  = h;
+      const h      = sticky.offsetHeight;
+      const stepPx = h;
       const scrolled = window.scrollY - section.offsetTop;
 
       panels.forEach((panel, i) => {
@@ -80,20 +80,7 @@ export default function FeaturedProjects() {
         className="sticky top-16 sm:top-20 w-full overflow-hidden"
         style={{ height: 'calc(100svh - 4rem)' }}
       >
-        {/* Panel 0: Greenz — highest zIndex, clips away first */}
-        <div
-          className="fp-panel absolute inset-0 w-full h-full overflow-hidden"
-          style={{ zIndex: 3, clipPath: 'inset(0 0 0% 0 round 0px)' }}
-        >
-          <div className="fp-inner absolute left-0 right-0" style={{ top: '-10%', bottom: '-10%' }}>
-            <Image src="/Greenz_16-9_4K.png" alt="Greenz" fill className="object-cover object-center" sizes="100vw" priority />
-          </div>
-          <div className="absolute top-6 left-6 z-10">
-            <span className="bg-[#1a2a3a]/80 backdrop-blur-sm text-white text-xs font-semibold tracking-[0.2em] uppercase px-4 py-2">GREENZ</span>
-          </div>
-        </div>
-
-        {/* Panel 1: FEATURED / PROJECTS heading */}
+        {/* Panel 0: FEATURED / PROJECTS heading — clips away first */}
         <div
           className="fp-panel absolute inset-0 w-full h-full flex flex-col items-center justify-center text-center px-6"
           style={{ zIndex: 2, clipPath: 'inset(0 0 0% 0 round 0px)', backgroundColor: '#f6f3ea' }}
@@ -109,7 +96,7 @@ export default function FeaturedProjects() {
           </div>
         </div>
 
-        {/* Panel 2: Earth-2 — lowest zIndex, revealed last */}
+        {/* Panel 1: Earth-2 — revealed after heading scrolls away */}
         <div
           className="fp-panel absolute inset-0 w-full h-full overflow-hidden"
           style={{ zIndex: 1, clipPath: 'inset(0 0 0% 0 round 0px)', backgroundColor: '#f6f3ea' }}
