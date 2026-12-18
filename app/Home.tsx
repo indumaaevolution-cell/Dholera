@@ -36,7 +36,7 @@ export default function Home() {
     <section className="w-full font-sans m-0 p-0">
 
       {/* ── Hero Section (Video) ── */}
-      <div className="relative w-full overflow-hidden mt-16 sm:mt-20" style={{ aspectRatio: '16/9' }}>
+      <div className="relative w-full overflow-hidden mt-16 sm:mt-20 sm:h-[calc(100vh-5rem)]" style={{ aspectRatio: '16/9' }}>
         <video
           src="/patna-event.mp4"
           autoPlay
