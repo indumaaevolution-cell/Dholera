@@ -30,7 +30,6 @@ function easeInOut(t: number): number {
 export default function ParallaxGallery({ slides = defaultSlides, showFeaturedHeading = false }: Props) {
   const sectionRef = useRef<HTMLDivElement>(null);
   const stickyRef  = useRef<HTMLDivElement>(null);
-
   const totalPanels = slides.length + (showFeaturedHeading ? 1 : 0);
 
   useEffect(() => {
@@ -41,15 +40,15 @@ export default function ParallaxGallery({ slides = defaultSlides, showFeaturedHe
     const panels = Array.from(section.querySelectorAll<HTMLDivElement>(".pg-panel"));
     const inners = Array.from(section.querySelectorAll<HTMLDivElement>(".pg-inner"));
 
-    // Always read live sticky height — avoids window.innerHeight mismatch
+    // Set outer height from actual sticky height — always in sync
     const updateHeight = () => {
       const h = sticky.offsetHeight;
       section.style.height = `${totalPanels * h}px`;
     };
 
     const onScroll = () => {
-      const h       = sticky.offsetHeight;
-      const stepPx  = h;
+      const h      = sticky.offsetHeight;
+      const stepPx = h;
       const scrolled = window.scrollY - section.offsetTop;
 
       panels.forEach((panel, i) => {
