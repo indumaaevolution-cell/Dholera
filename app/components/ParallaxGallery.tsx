@@ -87,8 +87,9 @@ export default function ParallaxGallery({ slides = defaultSlides, showFeaturedHe
     };
   }, [totalPanels, panelH]);
 
-  // scroll space = (totalPanels - 1) transitions only — last panel needs no extra scroll
-  const outerPx = panelH > 0 ? (totalPanels - 1) * panelH : 0;
+  // Each panel needs panelH scroll to transition AWAY
+  // totalPanels * panelH = sab panels complete honge, phir next section
+  const outerPx = panelH > 0 ? totalPanels * panelH : 0;
 
   return (
     <div
