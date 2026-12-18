@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Large video files — host these on Cloudinary/YouTube/CDN instead
+public/*.mp4
+public/*.MP4
+public/*.mov
+public/*.MOV
