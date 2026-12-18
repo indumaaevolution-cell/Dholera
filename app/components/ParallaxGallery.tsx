@@ -82,18 +82,20 @@ export default function ParallaxGallery({ slides = defaultSlides }: Props) {
     };
   }, [n, panelH]);
 
-  const outerPx = panelH > 0 ? n * panelH : 0;
+  // (n-1) transitions + 1 panel to view last slide = n panels total
+  // But outer must end exactly when last slide is fully visible → (n-1)*panelH + panelH = n*panelH
+  // To remove bottom gap: use (n-1)*panelH so sticky exits right after last transition
+  const outerPx = panelH > 0 ? (n - 1) * panelH + Math.round(panelH * 0.01) : 0;
 
   return (
     <div
       ref={sectionRef}
       className="relative w-full"
       style={{
-        height: outerPx > 0 ? `${outerPx}px` : `${n * 60}vh`,
+        height: outerPx > 0 ? `${outerPx}px` : `${(n - 1) * 60}vh`,
         backgroundColor: '#f6f3ea',
       }}
     >
-      {/* Sticky panel pinned to bottom so it exits without gap */}
       <div
         ref={stickyRef}
         className="sticky top-0 w-full h-[60vh] sm:h-screen overflow-hidden"
@@ -115,7 +117,7 @@ export default function ParallaxGallery({ slides = defaultSlides }: Props) {
                 src={slide.image}
                 alt={slide.label}
                 fill
-                className="object-cover object-center"
+                className="object-contain sm:object-cover object-center"
                 sizes="100vw"
                 priority={i === 0}
               />
