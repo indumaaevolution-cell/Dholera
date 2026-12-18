@@ -62,8 +62,8 @@ export default function Home() {
         </h2>
       </div>
 
-      {/* ── Parallax Gallery ── */}
-      <ParallaxGallerySection slides={gallery1Slides} />
+      {/* ── Parallax Gallery + FEATURED heading as last panel ── */}
+      <ParallaxGallerySection slides={gallery1Slides} showFeaturedHeading={true} />
 
       {/* ── Featured Projects ── */}
       <FeaturedProjects />

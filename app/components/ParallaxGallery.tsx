@@ -10,6 +10,8 @@ interface Slide {
 
 interface Props {
   slides?: Slide[];
+  // If true, appends a FEATURED / PROJECTS heading panel after the last image
+  showFeaturedHeading?: boolean;
 }
 
 const defaultSlides: Slide[] = [
@@ -26,12 +28,13 @@ function easeInOut(t: number): number {
     : 1 - Math.pow(-2 * t + 2, EASE_POWER) / 2;
 }
 
-export default function ParallaxGallery({ slides = defaultSlides }: Props) {
-  const sectionRef  = useRef<HTMLDivElement>(null);
-  const stickyRef   = useRef<HTMLDivElement>(null);
-  const n = slides.length;
+export default function ParallaxGallery({ slides = defaultSlides, showFeaturedHeading = false }: Props) {
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const stickyRef  = useRef<HTMLDivElement>(null);
 
-  // Track actual sticky panel height so outerVH stays in sync
+  // total panels = image slides + optional heading panel
+  const totalPanels = slides.length + (showFeaturedHeading ? 1 : 0);
+
   const [panelH, setPanelH] = useState(0);
 
   useEffect(() => {
@@ -51,11 +54,11 @@ export default function ParallaxGallery({ slides = defaultSlides }: Props) {
     const inners = Array.from(section.querySelectorAll<HTMLDivElement>(".pg-inner"));
 
     const onScroll = () => {
-      const stepPx  = panelH; // one full panel height per slide
+      const stepPx   = panelH;
       const scrolled = window.scrollY - section.offsetTop;
 
       panels.forEach((panel, i) => {
-        const inner = inners[i];
+        const inner    = inners[i];
         const raw      = scrolled - i * stepPx;
         const rawProg  = Math.max(0, Math.min(1, raw / stepPx));
         const progress = easeInOut(rawProg);
@@ -63,8 +66,10 @@ export default function ParallaxGallery({ slides = defaultSlides }: Props) {
         panel.style.clipPath   = `inset(0 0 ${progress * 100}% 0 round 0px)`;
         panel.style.willChange = "clip-path";
 
-        inner.style.transform  = `translateY(${-rawProg * 8}%)`;
-        inner.style.willChange = "transform";
+        if (inner) {
+          inner.style.transform  = `translateY(${-rawProg * 8}%)`;
+          inner.style.willChange = "transform";
+        }
       });
     };
 
@@ -80,33 +85,32 @@ export default function ParallaxGallery({ slides = defaultSlides }: Props) {
       window.removeEventListener("scroll", onScrollRAF);
       cancelAnimationFrame(rafId);
     };
-  }, [n, panelH]);
+  }, [totalPanels, panelH]);
 
-  const outerPx = panelH > 0 ? (n - 1) * panelH : 0;
-
-  // Actual panel height for CSS fallback — 16/9 of full width
-  const fallbackVH = `${(n - 1) * 56.25}vw`; // 16/9 = 56.25vw per panel
+  // scroll space = (totalPanels - 1) transitions only — last panel needs no extra scroll
+  const outerPx = panelH > 0 ? (totalPanels - 1) * panelH : 0;
 
   return (
     <div
       ref={sectionRef}
       className="relative w-full"
       style={{
-        height: outerPx > 0 ? `${outerPx}px` : fallbackVH,
+        height: outerPx > 0 ? `${outerPx}px` : '0px',
         backgroundColor: '#f6f3ea',
       }}
     >
       <div
         ref={stickyRef}
         className="sticky top-16 sm:top-20 w-full overflow-hidden"
-        style={{ aspectRatio: '16/9', maxHeight: 'calc(100svh - 4rem)' }}
+        style={{ aspectRatio: '16/9', maxHeight: 'calc(100svh - 5rem)' }}
       >
+        {/* Image slides — highest z-index first */}
         {slides.map((slide, i) => (
           <div
             key={slide.label}
             className="pg-panel absolute inset-0 w-full h-full overflow-hidden"
             style={{
-              zIndex: slides.length - i,
+              zIndex: totalPanels - i,
               clipPath: "inset(0 0 0% 0 round 0px)",
             }}
           >
@@ -131,6 +135,29 @@ export default function ParallaxGallery({ slides = defaultSlides }: Props) {
             </div>
           </div>
         ))}
+
+        {/* Optional FEATURED / PROJECTS heading panel — lowest z-index, revealed last */}
+        {showFeaturedHeading && (
+          <div
+            className="pg-panel absolute inset-0 w-full h-full flex flex-col items-center justify-center text-center px-6"
+            style={{
+              zIndex: 1,
+              clipPath: "inset(0 0 0% 0 round 0px)",
+              backgroundColor: '#f6f3ea',
+            }}
+          >
+            {/* no pg-inner needed — static content */}
+            <p className="text-[#9a9a9a] text-[10px] tracking-[0.5em] uppercase font-semibold mb-4">
+              FEATURED
+            </p>
+            <h2
+              className="text-[#b8923e] text-4xl sm:text-5xl md:text-6xl font-light tracking-[0.2em] sm:tracking-[0.3em] uppercase"
+              style={{ fontFamily: 'ui-serif, Georgia, Cambria, "Times New Roman", Times, serif' }}
+            >
+              PROJECTS
+            </h2>
+          </div>
+        )}
       </div>
     </div>
   );

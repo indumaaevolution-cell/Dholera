@@ -64,20 +64,6 @@ export default function FeaturedProjects() {
 
   return (
     <section className="w-full" style={{ backgroundColor: '#f6f3ea' }}>
-
-      {/* ── FEATURED / PROJECTS heading — normal scroll, no animation ── */}
-      <div className="pb-6 sm:py-10 sm:pb-14 px-4 sm:px-6 flex flex-col items-center text-center">
-        <p className="text-[#9a9a9a] text-[10px] tracking-[0.5em] uppercase font-semibold mb-3 sm:mb-4">
-          FEATURED
-        </p>
-        <h2
-          className="text-[#b8923e] text-4xl sm:text-5xl md:text-6xl font-light tracking-[0.2em] sm:tracking-[0.3em] uppercase"
-          style={{ fontFamily: 'ui-serif, Georgia, Cambria, "Times New Roman", Times, serif' }}
-        >
-          PROJECTS
-        </h2>
-      </div>
-
       {/* ── Curtain-clip parallax gallery (images only) ── */}
       <div
         ref={galleryRef}
