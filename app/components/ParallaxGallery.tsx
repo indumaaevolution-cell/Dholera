@@ -102,7 +102,7 @@ export default function ParallaxGallery({ slides = defaultSlides, showFeaturedHe
       <div
         ref={stickyRef}
         className="sticky top-16 sm:top-20 w-full overflow-hidden"
-        style={{ aspectRatio: '16/9', maxHeight: 'calc(100svh - 5rem)' }}
+        style={{ height: 'calc(100svh - 4rem)' }}
       >
         {/* Image slides — highest z-index first */}
         {slides.map((slide, i) => (
