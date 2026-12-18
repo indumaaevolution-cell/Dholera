@@ -98,8 +98,8 @@ export default function ParallaxGallery({ slides = defaultSlides }: Props) {
     >
       <div
         ref={stickyRef}
-        className="sticky top-0 w-full overflow-hidden"
-        style={{ aspectRatio: '16/9', maxHeight: '100svh' }}
+        className="sticky top-16 sm:top-20 w-full overflow-hidden"
+        style={{ aspectRatio: '16/9', maxHeight: 'calc(100svh - 4rem)' }}
       >
         {slides.map((slide, i) => (
           <div
