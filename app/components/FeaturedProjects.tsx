@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import Image from 'next/image';
 
 const TOTAL = 3; // Greenz → FEATURED heading → Earth-2
@@ -16,32 +16,22 @@ export default function FeaturedProjects() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const stickyRef  = useRef<HTMLDivElement>(null);
 
-  // Start with window.innerHeight so outerPx is never 0 on first render
-  const [panelH, setPanelH] = useState<number>(() =>
-    typeof window !== 'undefined' ? window.innerHeight : 800
-  );
-
-  useEffect(() => {
-    const measure = () => {
-      if (stickyRef.current) {
-        const h = stickyRef.current.offsetHeight;
-        if (h > 0) setPanelH(h);
-      }
-    };
-    measure();
-    window.addEventListener('resize', measure);
-    return () => window.removeEventListener('resize', measure);
-  }, []);
-
   useEffect(() => {
     const section = sectionRef.current;
-    if (!section || panelH === 0) return;
+    const sticky  = stickyRef.current;
+    if (!section || !sticky) return;
 
     const panels = Array.from(section.querySelectorAll<HTMLDivElement>('.fp-panel'));
     const inners = Array.from(section.querySelectorAll<HTMLDivElement>('.fp-inner'));
 
+    const updateHeight = () => {
+      const h = sticky.offsetHeight;
+      section.style.height = `${TOTAL * h}px`;
+    };
+
     const onScroll = () => {
-      const stepPx   = panelH;
+      const h       = sticky.offsetHeight;
+      const stepPx  = h;
       const scrolled = window.scrollY - section.offsetTop;
 
       panels.forEach((panel, i) => {
@@ -60,6 +50,9 @@ export default function FeaturedProjects() {
       });
     };
 
+    updateHeight();
+    window.addEventListener('resize', updateHeight);
+
     let rafId = 0;
     const onScrollRAF = () => {
       cancelAnimationFrame(rafId);
@@ -68,26 +61,25 @@ export default function FeaturedProjects() {
 
     window.addEventListener('scroll', onScrollRAF, { passive: true });
     onScroll();
+
     return () => {
+      window.removeEventListener('resize', updateHeight);
       window.removeEventListener('scroll', onScrollRAF);
       cancelAnimationFrame(rafId);
     };
-  }, [panelH]);
-
-  const outerPx = TOTAL * panelH;
+  }, []);
 
   return (
     <div
       ref={sectionRef}
       className="relative w-full"
-      style={{ height: `${outerPx}px`, backgroundColor: '#f6f3ea' }}
+      style={{ backgroundColor: '#f6f3ea' }}
     >
       <div
         ref={stickyRef}
         className="sticky top-16 sm:top-20 w-full overflow-hidden"
         style={{ height: 'calc(100svh - 4rem)' }}
       >
-
         {/* Panel 0: Greenz — highest zIndex, clips away first */}
         <div
           className="fp-panel absolute inset-0 w-full h-full overflow-hidden"
@@ -104,7 +96,7 @@ export default function FeaturedProjects() {
         {/* Panel 1: FEATURED / PROJECTS heading */}
         <div
           className="fp-panel absolute inset-0 w-full h-full flex flex-col items-center justify-center text-center px-6"
-          style={{ zIndex: 2, clipPath: 'inset(0 0 0% 0 round 0px)', backgroundColor: '#ffffff' }}
+          style={{ zIndex: 2, clipPath: 'inset(0 0 0% 0 round 0px)', backgroundColor: '#f6f3ea' }}
         >
           <div className="fp-inner flex flex-col items-center justify-center w-full h-full">
             <p className="text-[#9a9a9a] text-[10px] tracking-[0.5em] uppercase font-semibold mb-4">FEATURED</p>
@@ -129,7 +121,6 @@ export default function FeaturedProjects() {
             <span className="bg-[#1a2a3a]/80 backdrop-blur-sm text-white text-xs font-semibold tracking-[0.2em] uppercase px-4 py-2">EARTH-2</span>
           </div>
         </div>
-
       </div>
     </div>
   );
