@@ -36,14 +36,14 @@ export default function Home() {
     <section className="w-full font-sans m-0 p-0">
 
       {/* ── Hero Section (Video) ── */}
-      <div className="relative w-full h-[45vh] sm:h-[calc(100vh-5rem)] overflow-hidden mt-16 sm:mt-20">
+      <div className="relative w-full h-[45vh] sm:h-[calc(100vh-5rem)] overflow-hidden mt-16 sm:mt-20 bg-black">
         <video
           src="/patna-event.mp4"
           autoPlay
           muted
           loop
           playsInline
-          className="absolute inset-0 w-full h-full object-cover object-center"
+          className="absolute inset-0 w-full h-full object-contain sm:object-cover object-center"
         />
       </div>
 
