@@ -82,24 +82,24 @@ export default function ParallaxGallery({ slides = defaultSlides }: Props) {
     };
   }, [n, panelH]);
 
-  // (n-1) transitions + 1 panel to view last slide = n panels total
-  // But outer must end exactly when last slide is fully visible → (n-1)*panelH + panelH = n*panelH
-  // To remove bottom gap: use (n-1)*panelH so sticky exits right after last transition
-  const outerPx = panelH > 0 ? (n - 1) * panelH + Math.round(panelH * 0.01) : 0;
+  const outerPx = panelH > 0 ? (n - 1) * panelH : 0;
+
+  // Actual panel height for CSS fallback — 16/9 of full width
+  const fallbackVH = `${(n - 1) * 56.25}vw`; // 16/9 = 56.25vw per panel
 
   return (
     <div
       ref={sectionRef}
       className="relative w-full"
       style={{
-        height: outerPx > 0 ? `${outerPx}px` : `${(n - 1) * 60}vh`,
+        height: outerPx > 0 ? `${outerPx}px` : fallbackVH,
         backgroundColor: '#f6f3ea',
       }}
     >
       <div
         ref={stickyRef}
         className="sticky top-16 sm:top-20 w-full overflow-hidden"
-        style={{ height: 'calc(100svh - 4rem)' }}
+        style={{ aspectRatio: '16/9', maxHeight: 'calc(100svh - 4rem)' }}
       >
         {slides.map((slide, i) => (
           <div
