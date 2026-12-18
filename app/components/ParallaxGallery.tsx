@@ -35,11 +35,16 @@ export default function ParallaxGallery({ slides = defaultSlides, showFeaturedHe
   // total panels = image slides + optional heading panel
   const totalPanels = slides.length + (showFeaturedHeading ? 1 : 0);
 
-  const [panelH, setPanelH] = useState(0);
+  const [panelH, setPanelH] = useState<number>(() =>
+    typeof window !== 'undefined' ? window.innerHeight : 800
+  );
 
   useEffect(() => {
     const measure = () => {
-      if (stickyRef.current) setPanelH(stickyRef.current.offsetHeight);
+      if (stickyRef.current) {
+        const h = stickyRef.current.offsetHeight;
+        if (h > 0) setPanelH(h);
+      }
     };
     measure();
     window.addEventListener("resize", measure);
@@ -96,7 +101,7 @@ export default function ParallaxGallery({ slides = defaultSlides, showFeaturedHe
       ref={sectionRef}
       className="relative w-full"
       style={{
-        height: outerPx > 0 ? `${outerPx}px` : '0px',
+        height: `${outerPx}px`,
         backgroundColor: '#f6f3ea',
       }}
     >
