@@ -38,7 +38,7 @@ export default function Home() {
       {/* ── Hero Section (Video) ── */}
       <div className="relative w-full h-[45vh] sm:h-[calc(100vh-5rem)] overflow-hidden mt-16 sm:mt-20">
         <video
-          src="/final patna event-compressed (1).mp4"
+          src="/patna-event.mp4"
           autoPlay
           muted
           loop
