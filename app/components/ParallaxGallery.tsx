@@ -98,7 +98,8 @@ export default function ParallaxGallery({ slides = defaultSlides }: Props) {
     >
       <div
         ref={stickyRef}
-        className="sticky top-0 w-full h-[60vh] sm:h-screen overflow-hidden"
+        className="sticky top-0 w-full overflow-hidden"
+        style={{ aspectRatio: '16/9', maxHeight: '100svh' }}
       >
         {slides.map((slide, i) => (
           <div
@@ -117,7 +118,7 @@ export default function ParallaxGallery({ slides = defaultSlides }: Props) {
                 src={slide.image}
                 alt={slide.label}
                 fill
-                className="object-contain sm:object-cover object-center"
+                className="object-cover object-center"
                 sizes="100vw"
                 priority={i === 0}
               />
