@@ -52,7 +52,7 @@ export default function Header() {
               onMouseEnter={() => setOpenMenu(link.label)}
               onMouseLeave={() => setOpenMenu(null)}
             >
-              <button className="flex items-center gap-1 text-[#0d1b2e] text-xs font-bold tracking-widest hover:text-[#b8923e] transition-colors whitespace-nowrap uppercase">
+              <button className="flex items-center gap-1 text-[#0d1b2e] text-xs font-bold tracking-widest hover:text-[#b8923e] transition-colors whitespace-nowrap uppercase px-3 py-1.5 rounded hover:bg-[#b8923e]/10 border border-transparent hover:border-[#b8923e]/30">
                 {link.label}
                 <svg className="w-3 h-3 opacity-70" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
@@ -66,7 +66,7 @@ export default function Header() {
                     <a
                       key={child}
                       href="#"
-                      className="block px-4 py-2 text-xs text-[#1a1a1a] hover:bg-[#f0f4f8] hover:text-[#c9a84c] transition-colors font-inter"
+                      className="block px-4 py-2.5 text-xs text-[#1a1a1a] hover:bg-[#b8923e]/10 hover:text-[#b8923e] hover:pl-5 transition-all duration-200 font-bold tracking-wide border-l-2 border-transparent hover:border-[#b8923e]"
                     >
                       {child}
                     </a>

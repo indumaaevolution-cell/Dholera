@@ -1,9 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import dynamic from "next/dynamic";
-
-import FeaturedProjects from "./components/FeaturedProjects";
+import { projects } from "./data/projects";
 
 const ParallaxGallerySection = dynamic(
   () => import("./components/ParallaxGallery"),
@@ -35,15 +35,24 @@ export default function Home() {
   return (
     <section className="w-full font-sans m-0 p-0">
 
-      {/* ── Hero Section (Video) ── */}
-      <div className="relative w-full overflow-hidden mt-16 sm:mt-20 sm:h-[calc(100vh-5rem)]" style={{ aspectRatio: '16/9' }}>
-        <video
-          src="/patna-event.mp4"
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="absolute inset-0 w-full h-full object-cover object-center"
+      {/* ── Hero Section (YouTube Video) ── */}
+      <div className="relative w-full overflow-hidden mt-16 sm:mt-20" style={{ height: 'calc(100vh - 4rem)', backgroundColor: '#f8f5ed' }}>
+        <iframe
+          src="https://www.youtube.com/embed/YIAZ7DmjHD8?autoplay=1&mute=1&loop=1&playlist=YIAZ7DmjHD8&controls=0&showinfo=0&rel=0&modestbranding=1"
+          allow="autoplay; encrypted-media"
+          allowFullScreen
+          style={{
+            border: 'none',
+            position: 'absolute',
+            top: '50%',
+            left: '50%',
+            width: '100vw',
+            height: '56.25vw',
+            minHeight: '100%',
+            minWidth: '177.78vh',
+            transform: 'translate(-50%, -50%)',
+            filter: 'brightness(1.8)',
+          }}
         />
       </div>
 
@@ -62,11 +71,77 @@ export default function Home() {
         </h2>
       </div>
 
-      {/* ── Parallax Gallery + FEATURED heading as last panel ── */}
-      <ParallaxGallerySection slides={gallery1Slides} showFeaturedHeading={true} />
+      {/* ── Parallax Gallery ── */}
+      <ParallaxGallerySection slides={gallery1Slides} />
 
-      {/* ── Featured Projects ── */}
-      <FeaturedProjects />
+      {/* ── Dholera Smart City Projects ── */}
+      <div className="bg-white py-12 sm:py-20 px-4 sm:px-8 lg:px-20">
+        <div className="text-center mb-10 sm:mb-14">
+          <p className="text-[#b03570] text-[10px] sm:text-xs font-bold tracking-[0.3em] uppercase mb-2">
+            INDIA&apos;S FIRST DHOLERA SMART CITY
+          </p>
+          <h2 className="text-[#0d1b2e] text-2xl sm:text-3xl md:text-4xl font-extrabold">
+            Dholera Smart City Projects
+          </h2>
+        </div>
+
+        <div className="max-w-5xl mx-auto">
+          {projects.map((project, i) => (
+            <div key={project.num} className="relative flex flex-col md:grid md:grid-cols-[1fr_100px_1fr] items-center gap-0 mb-16">
+
+              {/* Image */}
+              <div className={`w-full ${project.flip ? "md:order-3" : "md:order-1"}`}>
+                <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden shadow-md">
+                  <Image
+                    src={project.image}
+                    alt={project.title}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 100vw, 420px"
+                  />
+                </div>
+              </div>
+
+              {/* Center — vertical line + circle */}
+              <div className="md:order-2 flex flex-col items-center self-stretch py-2">
+                {i > 0 && <div className="w-px flex-1 bg-[#b03570]/20 mb-2" />}
+                {i === 0 && <div className="flex-1" />}
+                <div className="w-20 h-20 rounded-full bg-[#b03570] border-4 border-[#b03570]/20 flex items-center justify-center shadow-lg flex-shrink-0 z-10">
+                  <span className="text-white text-lg font-extrabold tracking-wide">{project.num}</span>
+                </div>
+                {i < projects.length - 1 && (
+                  <>
+                    <div className="w-px h-8 bg-[#b03570]/20 mt-2" />
+                    <div className="w-3 h-3 rounded-full border-2 border-[#b03570]/40 flex-shrink-0" />
+                    <div className="w-px flex-1 bg-[#b03570]/20 mt-2" />
+                  </>
+                )}
+                {i === projects.length - 1 && <div className="flex-1" />}
+              </div>
+
+              {/* Text */}
+              <div className={`w-full flex flex-col justify-center ${project.flip ? "md:order-1" : "md:order-3"}`}>
+                <h3 className="text-[#0d1b2e] text-lg sm:text-xl font-extrabold mb-3">
+                  {project.title}
+                </h3>
+                <p className="text-[#5a5a5a] text-sm leading-relaxed mb-5">
+                  {project.desc}
+                </p>
+                <Link
+                  href={`/projects/${project.slug}`}
+                  className="inline-flex items-center gap-2 bg-[#b03570] text-white text-xs font-bold tracking-widest uppercase px-6 py-3 w-fit hover:bg-[#92295d] transition-colors"
+                >
+                  READ MORE
+                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14M12 5l7 7-7 7" />
+                  </svg>
+                </Link>
+              </div>
+
+            </div>
+          ))}
+        </div>
+      </div>
 
       {/* ── Highlights bar ── */}
       <div className="bg-[#0d1b2e] grid grid-cols-2 sm:grid-cols-4 divide-x divide-white/10">
@@ -135,7 +210,6 @@ export default function Home() {
 
       {/* ── Why Invest section ── */}
       <div className="bg-[#f0f4f8] grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 px-4 sm:px-6 py-8 sm:py-10">
-        {/* Left */}
         <div>
           <h2 className="text-[#0d2a4e] text-2xl sm:text-3xl font-extrabold mb-1">
             Why Invest in Dholera
@@ -171,7 +245,6 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Right */}
         <div>
           <h2 className="text-[#0d2a4e] text-2xl sm:text-3xl font-extrabold mb-4 sm:mb-6">
             Why Invest in Plots and Villas
@@ -192,14 +265,11 @@ export default function Home() {
           </ul>
           <div className="relative w-full aspect-video rounded-xl overflow-hidden shadow-lg">
             <Image
-              src="/villa-image.jpg"
-              alt="Modern villas with city skyline"
+              src="/villas.png"
+              alt="Modern villas"
               fill
               className="object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-br from-orange-200 via-green-100 to-blue-200 flex items-center justify-center">
-              <span className="text-gray-400 text-sm">Villa Image</span>
-            </div>
           </div>
         </div>
       </div>
