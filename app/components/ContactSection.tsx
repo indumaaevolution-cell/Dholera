@@ -21,7 +21,7 @@ const timelines = [
   "Just Exploring",
 ];
 
-export default function ContactSection() {
+export default function ContactSection({ showBanner = false }: { showBanner?: boolean }) {
   const [agreed, setAgreed] = useState(false);
   const [form, setForm] = useState({
     firstName: "",
@@ -31,10 +31,11 @@ export default function ContactSection() {
     budget: "",
     unitType: "",
     timeline: "",
+    message: "",
   });
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
   ) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
@@ -45,146 +46,223 @@ export default function ContactSection() {
   };
 
   return (
-    <section className="w-full relative font-sans min-h-[600px] md:min-h-[520px] flex items-stretch">
-      {/* Background city image */}
-      <div className="absolute inset-0">
-        <Image
-          src="/hero-dubai-final.png"
-          alt="City skyline"
-          fill
-          className="object-cover object-center"
-          sizes="100vw"
-          priority
-        />
-        {/* Dark overlay on left side */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/40 to-transparent" />
-      </div>
+    <section id="contact" className={`w-full bg-[#f8fafc] py-10 sm:py-16 px-4 sm:px-6 relative ${showBanner ? "pt-20 sm:pt-28" : ""}`}>
+      {/* Top Accent Bar */}
+      {showBanner && <div className="absolute top-0 left-0 w-full h-2 bg-[#fef6e7]" />}
 
-      {/* Content row */}
-      <div className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16 flex flex-col md:flex-row items-center justify-between gap-8 sm:gap-10">
+      <div className="max-w-7xl mx-auto">
+        {/* Top Image Banner (One above GET IN TOUCH) */}
+        {showBanner && (
+          <div className="w-full aspect-[21/9] sm:aspect-[3/1] relative rounded-3xl overflow-hidden mb-8 shadow-md border border-gray-100">
+            <Image
+              src="/smart-city.png"
+              alt="Dholera Smart City Banner"
+              fill
+              className="object-cover object-center"
+              priority
+            />
+            <div className="absolute inset-0 bg-black/20" />
+          </div>
+        )}
 
-        {/* Left text */}
-        <div className="flex-1 max-w-xs text-center md:text-left">
-          <h2 className="text-white text-2xl sm:text-3xl font-light tracking-[0.12em] uppercase mb-3 sm:mb-4">
-            Let&apos;s Connect
+        {/* Header */}
+        <div className="text-center mb-8 sm:mb-12">
+          <p className="text-[#2563eb] text-[10px] font-bold tracking-widest uppercase mb-2">GET IN TOUCH</p>
+          <h2 className="text-[#0f172a] text-2xl sm:text-3xl md:text-4xl font-extrabold mb-4">
+            Contact Us for <span className="text-[#2563eb]">Dholera Investment</span>
           </h2>
-          <div className="w-12 h-px bg-white/60 mb-4 sm:mb-5 mx-auto md:mx-0" />
-          <p className="text-white/80 text-sm leading-relaxed">
-            Share your details, and one of our property experts will be in touch shortly.
+          <p className="text-gray-500 text-xs sm:text-sm max-w-2xl mx-auto leading-relaxed">
+            Get expert guidance on plots in Dholera Smart City. Our team is here to help you 24/7.
           </p>
         </div>
 
-        {/* Right form card */}
-        <div className="w-full max-w-[480px] md:w-[480px] bg-white/95 backdrop-blur-sm shadow-2xl p-5 sm:p-7 flex flex-col gap-3">
-
-          {/* Row 1: First + Last name */}
-          <div className="grid grid-cols-2 gap-3">
-            <input
-              name="firstName"
-              value={form.firstName}
-              onChange={handleChange}
-              placeholder="First Name*"
-              className="border border-gray-200 px-4 py-3 text-sm text-gray-700 placeholder-gray-400 focus:outline-none focus:border-[#b8923e] transition-colors"
-            />
-            <input
-              name="lastName"
-              value={form.lastName}
-              onChange={handleChange}
-              placeholder="Last Name*"
-              className="border border-gray-200 px-4 py-3 text-sm text-gray-700 placeholder-gray-400 focus:outline-none focus:border-[#b8923e] transition-colors"
-            />
-          </div>
-
-          {/* Phone with country code */}
-          <div className="flex border border-gray-200 focus-within:border-[#b8923e] transition-colors">
-            <div className="flex items-center gap-1.5 px-3 border-r border-gray-200 bg-gray-50 flex-shrink-0">
-              {/* India flag emoji + code */}
-              <span className="text-base">🇮🇳</span>
-              <span className="text-sm text-gray-600 font-medium">+91</span>
-              <svg className="w-3 h-3 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
-              </svg>
+        {/* Bottom Image Section (Niche image add karo) */}
+        {showBanner && (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
+            <div className="relative aspect-video rounded-2xl overflow-hidden shadow-md group">
+                <Image src="/airport.png" alt="Airport" fill className="object-cover transition-transform group-hover:scale-110" />
+                <div className="absolute bottom-0 left-0 right-0 p-3 bg-black/40 backdrop-blur-sm text-white text-[9px] font-bold uppercase tracking-widest text-center">International Airport</div>
             </div>
-            <input
-              name="phone"
-              value={form.phone}
-              onChange={handleChange}
-              placeholder="Phone Number*"
-              className="flex-1 px-4 py-3 text-sm text-gray-700 placeholder-gray-400 focus:outline-none bg-transparent"
-            />
+            <div className="relative aspect-video rounded-2xl overflow-hidden shadow-md group">
+                <Image src="/metro.jpg" alt="Metro" fill className="object-cover transition-transform group-hover:scale-110" />
+                <div className="absolute bottom-0 left-0 right-0 p-3 bg-black/40 backdrop-blur-sm text-white text-[9px] font-bold uppercase tracking-widest text-center">Metro Corridor</div>
+            </div>
+            <div className="relative aspect-video rounded-2xl overflow-hidden shadow-md group">
+                <Image src="/villas.png" alt="Villas" fill className="object-cover transition-transform group-hover:scale-110" />
+                <div className="absolute bottom-0 left-0 right-0 p-3 bg-black/40 backdrop-blur-sm text-white text-[9px] font-bold uppercase tracking-widest text-center">Smart Living</div>
+            </div>
+            {/* Additional Row */}
+            <div className="relative aspect-video rounded-2xl overflow-hidden shadow-md group">
+                <Image src="/tata-gate.png" alt="Industrial Hub" fill className="object-cover transition-transform group-hover:scale-110" />
+                <div className="absolute bottom-0 left-0 right-0 p-3 bg-black/40 backdrop-blur-sm text-white text-[9px] font-bold uppercase tracking-widest text-center">Industrial Hub</div>
+            </div>
+            <div className="relative aspect-video rounded-2xl overflow-hidden shadow-md group">
+                <Image src="/modi-tata.png" alt="Government Vision" fill className="object-cover transition-transform group-hover:scale-110" />
+                <div className="absolute bottom-0 left-0 right-0 p-3 bg-black/40 backdrop-blur-sm text-white text-[9px] font-bold uppercase tracking-widest text-center">Government Vision</div>
+            </div>
+            <div className="relative aspect-video rounded-2xl overflow-hidden shadow-md group">
+                <Image src="/micro1.jpg" alt="Infrastructure" fill className="object-cover transition-transform group-hover:scale-110" />
+                <div className="absolute bottom-0 left-0 right-0 p-3 bg-black/40 backdrop-blur-sm text-white text-[9px] font-bold uppercase tracking-widest text-center">Infrastructure</div>
+            </div>
+          </div>
+        )}
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+          
+          {/* Left Column: Contact Info Cards */}
+          <div className="lg:col-span-5 space-y-4">
+            <div className="bg-[#f1f5f9] rounded-3xl p-6 sm:p-8">
+              <div className="inline-flex items-center gap-2 bg-[#2563eb] text-white text-[9px] font-bold px-3 py-1 rounded-full mb-4">
+                <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                </svg>
+                24/7 Support
+              </div>
+              <h3 className="text-[#0f172a] text-xl sm:text-2xl font-bold mb-4">Let&apos;s Talk About Your Dream Plot</h3>
+              <p className="text-gray-600 text-xs sm:text-sm leading-relaxed mb-6">
+                Whether you&apos;re looking for a residential plot, commercial space, or investment opportunity in Dholera Smart City, we&apos;re here to guide you.
+              </p>
+
+              <div className="space-y-3">
+                {/* Phone Card */}
+                <div className="bg-white rounded-xl p-3 flex items-center gap-4 shadow-sm border border-gray-100">
+                  <div className="w-10 h-10 rounded-full bg-[#2563eb] flex items-center justify-center text-white shrink-0">
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p className="text-gray-400 text-[9px] font-bold uppercase tracking-wider">Phone Number</p>
+                    <p className="text-[#0f172a] text-sm font-bold">+91 9990347428</p>
+                  </div>
+                </div>
+
+                {/* Email Card */}
+                <div className="bg-white rounded-xl p-3 flex items-center gap-4 shadow-sm border border-gray-100">
+                  <div className="w-10 h-10 rounded-full bg-[#2563eb] flex items-center justify-center text-white shrink-0">
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p className="text-gray-400 text-[9px] font-bold uppercase tracking-wider">Email Address</p>
+                    <p className="text-[#0f172a] text-sm font-bold">info@indumaaevolution.com</p>
+                  </div>
+                </div>
+
+                {/* Address Card */}
+                <div className="bg-white rounded-xl p-3 flex items-center gap-4 shadow-sm border border-gray-100">
+                  <div className="w-10 h-10 rounded-full bg-[#2563eb] flex items-center justify-center text-white shrink-0">
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p className="text-gray-400 text-[9px] font-bold uppercase tracking-wider">Office Address</p>
+                    <p className="text-[#0f172a] text-sm font-bold leading-snug">Office A-252, Grandthum, Techzone IV Greater Noida West, Uttar Pradesh 201306</p>
+                  </div>
+                </div>
+
+                {/* Working Hours Card */}
+                <div className="bg-white rounded-xl p-3 flex items-center gap-4 shadow-sm border border-gray-100">
+                  <div className="w-10 h-10 rounded-full bg-[#2563eb] flex items-center justify-center text-white shrink-0">
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p className="text-gray-400 text-[9px] font-bold uppercase tracking-wider">Working Hours</p>
+                    <p className="text-[#0f172a] text-sm font-bold">Wed - Mon: 10:00 AM - 7:00 PM</p>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
 
-          {/* Email */}
-          <input
-            name="email"
-            value={form.email}
-            onChange={handleChange}
-            placeholder="Email*"
-            type="email"
-            className="border border-gray-200 px-4 py-3 text-sm text-gray-700 placeholder-gray-400 focus:outline-none focus:border-[#b8923e] transition-colors"
-          />
+          {/* Right Column: Message Form */}
+          <div className="lg:col-span-7">
+            <div className="bg-white rounded-3xl p-6 sm:p-10 shadow-[0_20px_50px_rgba(0,0,0,0.04)] border border-gray-100 h-full">
+              <h3 className="text-[#0f172a] text-xl font-bold mb-2">Send Us a Message</h3>
+              <p className="text-gray-500 text-xs mb-8">Fill in the details below and our team will get back to you within 24 hours.</p>
 
-          {/* Budget */}
-          <select
-            name="budget"
-            value={form.budget}
-            onChange={handleChange}
-            className="border border-gray-200 px-4 py-3 text-sm text-gray-400 focus:outline-none focus:border-[#b8923e] transition-colors bg-white appearance-none"
-          >
-            <option value="" disabled>Select a Budget*</option>
-            {budgets.map((b) => (
-              <option key={b} value={b} className="text-gray-700">{b}</option>
-            ))}
-          </select>
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="space-y-1">
+                    <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest ml-1">Your Name</label>
+                    <input
+                      name="firstName"
+                      value={form.firstName}
+                      onChange={handleChange}
+                      placeholder="Enter your name"
+                      className="w-full bg-[#f8fafc] border border-gray-100 rounded-2xl px-5 py-4 text-xs font-semibold focus:outline-none focus:border-blue-600 focus:bg-white focus:ring-4 focus:ring-blue-50 transition-all duration-300"
+                    />
+                  </div>
+                  <div className="space-y-1">
+                    <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest ml-1">Email Address</label>
+                    <input
+                      name="email"
+                      value={form.email}
+                      onChange={handleChange}
+                      placeholder="Enter your email"
+                      className="w-full bg-[#f8fafc] border border-gray-100 rounded-2xl px-5 py-4 text-xs font-semibold focus:outline-none focus:border-blue-600 focus:bg-white focus:ring-4 focus:ring-blue-50 transition-all duration-300"
+                    />
+                  </div>
+                </div>
 
-          {/* Unit Type */}
-          <select
-            name="unitType"
-            value={form.unitType}
-            onChange={handleChange}
-            className="border border-gray-200 px-4 py-3 text-sm text-gray-400 focus:outline-none focus:border-[#b8923e] transition-colors bg-white appearance-none"
-          >
-            <option value="" disabled>Select Unit Type*</option>
-            {unitTypes.map((u) => (
-              <option key={u} value={u} className="text-gray-700">{u}</option>
-            ))}
-          </select>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="space-y-1">
+                    <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest ml-1">Phone Number (10 digits)</label>
+                    <input
+                      name="phone"
+                      value={form.phone}
+                      onChange={handleChange}
+                      placeholder="Enter your phone"
+                      className="w-full bg-[#f8fafc] border border-gray-100 rounded-2xl px-5 py-4 text-xs font-semibold focus:outline-none focus:border-blue-600 focus:bg-white focus:ring-4 focus:ring-blue-50 transition-all duration-300"
+                    />
+                  </div>
+                  <div className="space-y-1">
+                    <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest ml-1">Choose Services</label>
+                    <div className="relative">
+                      <select
+                        name="unitType"
+                        value={form.unitType}
+                        onChange={handleChange}
+                        className="w-full bg-[#f8fafc] border border-gray-100 rounded-2xl px-5 py-4 text-xs font-semibold focus:outline-none focus:border-blue-600 focus:bg-white focus:ring-4 focus:ring-blue-50 transition-all duration-300 appearance-none pointer-events-auto cursor-pointer"
+                      >
+                        <option value="">Select Service</option>
+                        {unitTypes.map(t => <option key={t} value={t}>{t}</option>)}
+                      </select>
+                      <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400">
+                        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                        </svg>
+                      </div>
+                    </div>
+                  </div>
+                </div>
 
-          {/* Purchase Timeline */}
-          <select
-            name="timeline"
-            value={form.timeline}
-            onChange={handleChange}
-            className="border border-gray-200 px-4 py-3 text-sm text-gray-400 focus:outline-none focus:border-[#b8923e] transition-colors bg-white appearance-none"
-          >
-            <option value="" disabled>Purchase Timeline*</option>
-            {timelines.map((t) => (
-              <option key={t} value={t} className="text-gray-700">{t}</option>
-            ))}
-          </select>
+                <div className="space-y-1">
+                  <label className="text-[10px] font-bold text-gray-400 uppercase tracking-widest ml-1">Your Message</label>
+                  <textarea
+                    name="message"
+                    value={form.message}
+                    onChange={handleChange}
+                    placeholder="Describe your requirement..."
+                    rows={4}
+                    className="w-full bg-[#f8fafc] border border-gray-100 rounded-2xl px-5 py-4 text-xs font-semibold focus:outline-none focus:border-blue-600 focus:bg-white focus:ring-4 focus:ring-blue-50 transition-all duration-300 resize-none"
+                  />
+                </div>
 
-          {/* Checkbox */}
-          <label className="flex items-start gap-2 cursor-pointer mt-1">
-            <input
-              type="checkbox"
-              checked={agreed}
-              onChange={(e) => setAgreed(e.target.checked)}
-              className="mt-0.5 accent-[#b8923e] w-4 h-4 flex-shrink-0"
-            />
-            <span className="text-[11px] text-gray-500 leading-relaxed">
-              I agree to be contacted by Indumaa Evolution and accept the{" "}
-              <a href="#" className="underline hover:text-[#b8923e]">Terms &amp; Conditions</a>.
-            </span>
-          </label>
-
-          {/* Submit */}
-          <button
-            onClick={handleSubmit}
-            disabled={!agreed}
-            className="mt-1 w-full bg-[#b8923e] text-white text-xs font-semibold tracking-[0.25em] uppercase py-4 hover:bg-[#a07d35] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            Submit
-          </button>
+                <button
+                  type="submit"
+                  className="w-full bg-blue-600 text-white py-5 rounded-2xl font-bold text-xs tracking-[0.2em] uppercase hover:bg-blue-700 hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 shadow-xl shadow-blue-100 flex items-center justify-center gap-3 mt-4 group"
+                >
+                  <span className="group-hover:scale-110 transition-transform">🚀</span> Submit Request Now
+                </button>
+              </form>
+            </div>
+          </div>
         </div>
       </div>
     </section>

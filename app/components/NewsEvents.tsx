@@ -38,46 +38,57 @@ function CalendarIcon() {
 
 export default function NewsEvents() {
   return (
-    <section className="w-full bg-[#f7f7f7] font-sans py-12 sm:py-20 px-4 sm:px-6">
-      <div className="max-w-5xl mx-auto">
+    <section className="w-full bg-[#f7f1e4] font-sans py-6 sm:py-10 px-4 sm:px-6">
+      <div className="max-w-7xl mx-auto">
 
-          <div className="text-center mb-8 sm:mb-12">
-          <p className="text-[#9a8060] text-[10px] sm:text-xs font-semibold tracking-[0.3em] sm:tracking-[0.35em] uppercase mb-2 sm:mb-3">
-            Latest Blogs
-          </p>
-          <h2 className="text-[#b8923e] text-2xl sm:text-3xl md:text-4xl font-light tracking-[0.1em] sm:tracking-[0.12em] uppercase">
-            News &amp; Events
+        <div className="text-center mb-6 sm:mb-8">
+          <div className="inline-block px-4 py-1 bg-blue-50 rounded-full mb-3">
+            <p className="text-blue-600 text-[10px] sm:text-xs font-bold tracking-widest uppercase">
+              Latest Blogs
+            </p>
+          </div>
+          <h2 className="text-[#0f172a] text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight">
+            News &amp; <span className="text-blue-600">Events</span>
           </h2>
         </div>
 
         {/* Cards grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mb-10 sm:mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 mb-6 sm:mb-8">
           {news.map((item) => (
             <a
               key={item.title}
               href="#"
-              className="group flex flex-col bg-white rounded-lg overflow-hidden shadow-sm border border-gray-100 hover:shadow-md transition-shadow"
+              className="group flex flex-col bg-white rounded-3xl overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.03)] border border-gray-100 hover:shadow-xl hover:-translate-y-2 transition-all duration-300"
             >
-              {/* Image */}
-              <div className={`relative w-full h-36 sm:h-44 bg-gradient-to-br ${item.bg} flex-shrink-0`}>
+              {/* Image Container */}
+              <div className={`relative w-full h-48 sm:h-56 bg-gradient-to-br ${item.bg} flex-shrink-0 overflow-hidden`}>
                 <Image
                   src={item.image}
                   alt={item.title}
                   fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="object-cover group-hover:scale-110 transition-transform duration-700 opacity-90 group-hover:opacity-100"
                   sizes="(max-width: 640px) 100vw, 25vw"
                 />
+                <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors duration-300" />
+                <div className="absolute top-4 left-4">
+                   <div className="bg-white/90 backdrop-blur-sm px-3 py-1.5 rounded-xl flex items-center gap-2 shadow-sm">
+                      <CalendarIcon />
+                      <span className="text-[#0f172a] text-[10px] font-bold tracking-wide uppercase">{item.date}</span>
+                   </div>
+                </div>
               </div>
 
               {/* Content */}
-              <div className="p-4 flex flex-col gap-2 flex-1">
-                <div className="flex items-center gap-1.5">
-                  <CalendarIcon />
-                  <span className="text-[#9a8060] text-[11px] tracking-wide">{item.date}</span>
-                </div>
-                <p className="text-[#2d2d2d] text-xs leading-relaxed font-medium group-hover:text-[#b8923e] transition-colors">
+              <div className="p-6 flex flex-col gap-3 flex-1">
+                <p className="text-[#0f172a] text-sm sm:text-base leading-relaxed font-bold group-hover:text-blue-600 transition-colors duration-300">
                   {item.title}
                 </p>
+                <div className="mt-auto pt-4 flex items-center text-blue-600 text-[10px] font-bold uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
+                  Read Article
+                  <svg className="w-4 h-4 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  </svg>
+                </div>
               </div>
             </a>
           ))}
@@ -87,9 +98,12 @@ export default function NewsEvents() {
         <div className="flex justify-center">
           <a
             href="#"
-            className="bg-[#b8923e] text-white text-xs font-semibold tracking-[0.25em] uppercase px-16 py-4 hover:bg-[#a07d35] transition-colors"
+            className="group relative inline-flex items-center gap-4 bg-[#0f172a] text-white text-xs font-bold tracking-[0.2em] uppercase px-10 py-5 rounded-2xl hover:bg-blue-600 transition-all duration-300 shadow-xl overflow-hidden"
           >
-            View More
+            <span className="relative z-10">View All News</span>
+            <svg className="w-5 h-5 relative z-10 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
           </a>
         </div>
 

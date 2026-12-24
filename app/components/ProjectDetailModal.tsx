@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect } from "react";
 
 export interface ProjectDetail {
@@ -124,15 +125,15 @@ export default function ProjectDetailModal({ project, onClose }: Props) {
             ))}
           </div>
 
-          <a
-            href="#"
+          <Link
+            href="/contact"
             className="inline-flex items-center gap-2 bg-[#1a56db] text-white text-xs font-bold tracking-widest uppercase px-6 py-3 w-fit hover:bg-[#1446b8] transition-colors"
           >
             {project.ctaLabel ?? "VIEW PLOTS NEAR DHOLERA AIRPORT"}
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M13 5l7 7-7 7M5 12h14" />
             </svg>
-          </a>
+          </Link>
         </div>
       </div>
     </div>

@@ -1,229 +1,143 @@
 export default function WhyInvestSection() {
   return (
-    <section className="w-full bg-white font-sans">
-      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[#d6c89a]">
+    <section className="w-full bg-[#f8fafc] font-sans py-16 sm:py-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
 
-        {/* ── LEFT: Why Indumaa Evolution? ── */}
-        <div className="px-6 sm:px-10 py-10 sm:py-14">
-          <p className="text-[#b8923e] text-[10px] sm:text-xs font-semibold tracking-[0.2em] sm:tracking-[0.3em] uppercase mb-2 font-montserrat">
-            Why
-          </p>
-          <h2 className="text-[#b8923e] text-2xl sm:text-3xl font-semibold tracking-[0.1em] sm:tracking-[0.12em] uppercase mb-8 sm:mb-10 font-optima">
-            Indumaa Evolution?
-          </h2>
+          {/* ── LEFT: Why Indumaa Evolution? ── */}
+          <div className="bg-white rounded-[2rem] p-8 sm:p-12 shadow-[0_4px_20px_rgba(0,0,0,0.03)] border border-gray-100">
+            <div className="inline-block px-4 py-1 bg-blue-50 rounded-full mb-6">
+              <p className="text-blue-600 text-[10px] sm:text-xs font-bold tracking-widest uppercase">
+                Expertise
+              </p>
+            </div>
+            <h2 className="text-[#0f172a] text-3xl sm:text-4xl font-extrabold mb-10 tracking-tight">
+              Why <span className="text-blue-600">Indumaa Evolution?</span>
+            </h2>
 
-          {/* Row 1 */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 divide-x divide-[#d6c89a] mb-0 font-inter border-b border-[#d6c89a]">
-            {[
-              { value: "0%", label: "INTEREST" },
-              { value: "1%", label: "PER MONTH" },
-              { value: "80", label: "MONTHS\nPAYMENT PLAN" },
-              {
-                icon: (
-                  <svg viewBox="0 0 40 40" fill="none" className="w-6 h-6 sm:w-7 sm:h-7 mx-auto mb-1">
-                    <circle cx="20" cy="14" r="7" stroke="#b8923e" strokeWidth="2.2" />
-                    <path d="M20 21v8M16 25h8" stroke="#b8923e" strokeWidth="2.2" strokeLinecap="round" />
-                    <path d="M14 29c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="#b8923e" strokeWidth="1.8" strokeLinecap="round" />
-                    <circle cx="28" cy="12" r="4" stroke="#b8923e" strokeWidth="1.8" />
-                    <path d="M28 16v3" stroke="#b8923e" strokeWidth="1.8" strokeLinecap="round" />
-                  </svg>
-                ),
-                label: "HIGH RETURN\nON INVESTMENT",
-              },
-            ].map((item, i) => (
-              <div key={i} className="flex flex-col items-center text-center px-2 sm:px-3 py-4 sm:py-6 hover:bg-[#fcf9ef] transition-colors duration-300">
-                {"icon" in item ? (
-                  item.icon
-                ) : (
-                  <span className="text-[#b8923e] text-xl sm:text-2xl font-bold tracking-wide mb-1">
-                    {item.value}
-                  </span>
-                )}
-                <span className="text-[#866d4f] text-[8px] sm:text-[9px] font-extrabold tracking-[0.1em] sm:tracking-[0.18em] uppercase leading-tight whitespace-pre-line">
-                  {item.label}
-                </span>
-              </div>
-            ))}
+            <div className="grid grid-cols-2 sm:grid-cols-2 gap-6">
+              {[
+                { 
+                  value: "0%", 
+                  label: "INTEREST RATE", 
+                  desc: "Flexible payment plans with no extra cost." 
+                },
+                { 
+                  value: "1%", 
+                  label: "PER MONTH", 
+                  desc: "Easy installments for your dream property." 
+                },
+                { 
+                  value: "80", 
+                  label: "MONTHS PLAN", 
+                  desc: "Long term payment convenience for investors." 
+                },
+                {
+                  icon: (
+                    <svg viewBox="0 0 24 24" fill="none" className="w-6 h-6 text-blue-600" stroke="currentColor" strokeWidth={2}>
+                      <path d="M12 6v12m-3-2.818l.879.659c1.546 1.16 3.696 1.16 5.242 0l.879-.659M9.75 8.182l.879-.659c1.546-1.16 3.696-1.16 5.242 0l.879.659M12 3v3m0 12v3" />
+                    </svg>
+                  ),
+                  label: "HIGH RETURNS",
+                  desc: "Maximum ROI in Dholera Smart City."
+                },
+              ].map((item, i) => (
+                <div key={i} className="group p-6 bg-[#f8fafc] rounded-2xl hover:bg-white hover:shadow-xl hover:-translate-y-1 transition-all duration-300 border border-transparent hover:border-blue-100">
+                  <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center shadow-sm mb-4 group-hover:bg-blue-600 group-hover:text-white transition-colors duration-300">
+                    {"icon" in item ? item.icon : <span className="text-blue-600 font-extrabold text-xl group-hover:text-white">{item.value}</span>}
+                  </div>
+                  <h4 className="text-[#0f172a] text-xs font-bold uppercase tracking-wider mb-2">{item.label}</h4>
+                  <p className="text-gray-500 text-[10px] leading-relaxed">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+            
+            <div className="grid grid-cols-2 gap-4 mt-6">
+               {[
+                 "Timely Delivery", "Prime Locations", "Luxury Furnishing", "40+ Amenities"
+               ].map((feature) => (
+                 <div key={feature} className="flex items-center gap-3 px-4 py-3 bg-blue-50/50 rounded-xl">
+                    <div className="w-2 h-2 rounded-full bg-blue-600" />
+                    <span className="text-[#0f172a] text-[11px] font-bold uppercase tracking-wide">{feature}</span>
+                 </div>
+               ))}
+            </div>
           </div>
 
-          {/* Row 2 */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 divide-x divide-[#d6c89a]">
-            {[
-              {
-                icon: (
-                  <svg viewBox="0 0 40 40" fill="none" className="w-6 h-6 sm:w-7 sm:h-7 mx-auto mb-1">
-                    <rect x="8" y="10" width="24" height="18" rx="2" stroke="#b8923e" strokeWidth="2.2" />
-                    <path d="M14 28v4M26 28v4M11 32h18" stroke="#b8923e" strokeWidth="2" strokeLinecap="round" />
-                    <path d="M8 16h24" stroke="#b8923e" strokeWidth="1.8" />
-                    <circle cx="16" cy="22" r="1.5" fill="#b8923e" />
-                    <circle cx="24" cy="22" r="1.5" fill="#b8923e" />
+          {/* ── RIGHT: Why Invest in Dholera? ── */}
+          <div className="bg-white rounded-[2rem] p-8 sm:p-12 shadow-[0_4px_20px_rgba(0,0,0,0.03)] border border-gray-100">
+            <div className="inline-block px-4 py-1 bg-blue-50 rounded-full mb-6">
+              <p className="text-blue-600 text-[10px] sm:text-xs font-bold tracking-widest uppercase">
+                Location
+              </p>
+            </div>
+            <h2 className="text-[#0f172a] text-3xl sm:text-4xl font-extrabold mb-10 tracking-tight">
+              Why <span className="text-blue-600">Invest in Dholera?</span>
+            </h2>
+
+            <div className="grid grid-cols-2 gap-6">
+              {[
+                {
+                  icon: (
+                    <svg className="w-6 h-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                      <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                    </svg>
+                  ),
+                  label: "Safest City",
+                  desc: "Advanced security and smart governance."
+                },
+                {
+                  icon: (
+                    <svg className="w-6 h-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                      <path d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                    </svg>
+                  ),
+                  label: "Fast Growth",
+                  desc: "India's fastest growing industrial hub."
+                },
+                {
+                  icon: (
+                    <svg className="w-6 h-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                      <path d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+                    </svg>
+                  ),
+                  label: "Tax Free",
+                  desc: "100% Tax-free income opportunities."
+                },
+                {
+                  icon: (
+                    <svg className="w-6 h-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                      <path d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+                    </svg>
+                  ),
+                  label: "Connectivity",
+                  desc: "Global connectivity via Air, Rail & Sea."
+                },
+              ].map((item, i) => (
+                <div key={i} className="group p-6 bg-[#f8fafc] rounded-2xl hover:bg-white hover:shadow-xl hover:-translate-y-1 transition-all duration-300 border border-transparent hover:border-blue-100">
+                  <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center shadow-sm mb-4 group-hover:bg-blue-600 group-hover:text-white transition-colors duration-300">
+                    {item.icon}
+                  </div>
+                  <h4 className="text-[#0f172a] text-xs font-bold uppercase tracking-wider mb-2">{item.label}</h4>
+                  <p className="text-gray-500 text-[10px] leading-relaxed">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-8 flex items-center justify-between p-6 bg-blue-600 rounded-2xl text-white shadow-xl shadow-blue-100">
+               <div>
+                  <p className="text-[10px] font-bold uppercase tracking-widest opacity-80 mb-1">Ownership</p>
+                  <h4 className="text-lg font-extrabold">Freehold Property</h4>
+               </div>
+               <div className="w-12 h-12 rounded-full bg-white/20 flex items-center justify-center">
+                  <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                   </svg>
-                ),
-                label: "TIMELY\nDELIVERY",
-              },
-              {
-                icon: (
-                  <svg viewBox="0 0 40 40" fill="none" className="w-6 h-6 sm:w-7 sm:h-7 mx-auto mb-1">
-                    <path d="M20 8C15.6 8 12 11.6 12 16c0 6 8 16 8 16s8-10 8-16c0-4.4-3.6-8-8-8z" stroke="#b8923e" strokeWidth="2.2" />
-                    <circle cx="20" cy="16" r="3" stroke="#b8923e" strokeWidth="2" />
-                  </svg>
-                ),
-                label: "PRIME\nLOCATIONS",
-              },
-              {
-                icon: (
-                  <svg viewBox="0 0 40 40" fill="none" className="w-6 h-6 sm:w-7 sm:h-7 mx-auto mb-1">
-                    <path d="M8 24c3-4 6-6 12-6s9 2 12 6" stroke="#b8923e" strokeWidth="2.2" strokeLinecap="round" />
-                    <path d="M12 24v6h16v-6" stroke="#b8923e" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-                    <path d="M16 30v-4h8v4" stroke="#b8923e" strokeWidth="1.8" />
-                    <path d="M14 18c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="#b8923e" strokeWidth="1.8" strokeLinecap="round" />
-                  </svg>
-                ),
-                label: "LUXURY\nFURNISHING",
-              },
-              {
-                icon: (
-                  <svg viewBox="0 0 40 40" fill="none" className="w-6 h-6 sm:w-7 sm:h-7 mx-auto mb-1">
-                    <rect x="6" y="12" width="28" height="20" rx="2" stroke="#b8923e" strokeWidth="2.2" />
-                    <path d="M6 18h28M14 12V8M26 12V8" stroke="#b8923e" strokeWidth="2" strokeLinecap="round" />
-                    <circle cx="14" cy="24" r="1.5" fill="#b8923e" />
-                    <circle cx="20" cy="24" r="1.5" fill="#b8923e" />
-                    <circle cx="26" cy="24" r="1.5" fill="#b8923e" />
-                  </svg>
-                ),
-                label: "40+\nAMENITIES",
-              },
-            ].map((item, i) => (
-              <div key={i} className="flex flex-col items-center text-center px-2 sm:px-3 py-4 sm:py-6 hover:bg-[#fcf9ef] transition-colors duration-300">
-                {item.icon}
-                <span className="text-[#866d4f] text-[8px] sm:text-[9px] font-extrabold tracking-[0.1em] sm:tracking-[0.18em] uppercase leading-tight whitespace-pre-line">
-                  {item.label}
-                </span>
-              </div>
-            ))}
+               </div>
+            </div>
           </div>
+
         </div>
-
-        {/* ── RIGHT: Why Invest in Dholera? ── */}
-        <div className="px-6 sm:px-10 py-10 sm:py-14">
-          <p className="text-[#b8923e] text-[10px] sm:text-xs font-semibold tracking-[0.2em] sm:tracking-[0.3em] uppercase mb-2 font-montserrat">
-            Why
-          </p>
-          <h2 className="text-[#b8923e] text-2xl sm:text-3xl font-semibold tracking-[0.1em] sm:tracking-[0.12em] uppercase mb-8 sm:mb-10 font-optima">
-            Invest in Dholera?
-          </h2>
-
-          {/* Row 1 */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 divide-x divide-[#d6c89a] mb-0 font-inter border-b border-[#d6c89a]">
-            {[
-              {
-                icon: (
-                  <svg viewBox="0 0 40 40" fill="none" className="w-6 h-6 sm:w-7 sm:h-7 mx-auto mb-1">
-                    <rect x="6" y="10" width="28" height="22" rx="2" stroke="#b8923e" strokeWidth="2.2" />
-                    <path d="M6 18h28M14 10V6M26 10V6" stroke="#b8923e" strokeWidth="2" strokeLinecap="round" />
-                    <path d="M12 24l4-4 4 4 6-6" stroke="#b8923e" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                ),
-                label: "SAFEST CITY\nIN THE WORLD",
-              },
-              {
-                icon: (
-                  <svg viewBox="0 0 40 40" fill="none" className="w-6 h-6 sm:w-7 sm:h-7 mx-auto mb-1">
-                    <path d="M8 30l6-8 6 4 6-10 6-4" stroke="#b8923e" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-                    <circle cx="32" cy="12" r="3" stroke="#b8923e" strokeWidth="2" />
-                    <path d="M8 34h24" stroke="#b8923e" strokeWidth="1.8" strokeLinecap="round" />
-                  </svg>
-                ),
-                label: "FASTEST\nGROWING\nECONOMY",
-              },
-              {
-                icon: (
-                  <svg viewBox="0 0 40 40" fill="none" className="w-6 h-6 sm:w-7 sm:h-7 mx-auto mb-1">
-                    <circle cx="20" cy="18" r="8" stroke="#b8923e" strokeWidth="2.2" />
-                    <path d="M20 10v2M20 24v2M12 18h2M24 18h2" stroke="#b8923e" strokeWidth="1.8" strokeLinecap="round" />
-                    <circle cx="28" cy="10" r="4" stroke="#b8923e" strokeWidth="1.8" />
-                    <path d="M26 10h4M28 8v4" stroke="#b8923e" strokeWidth="1.6" strokeLinecap="round" />
-                    <path d="M20 30v4M17 34h6" stroke="#b8923e" strokeWidth="1.8" strokeLinecap="round" />
-                  </svg>
-                ),
-                label: "HIGH CAPITAL\nAPPRECIATION",
-              },
-              {
-                icon: (
-                  <svg viewBox="0 0 40 40" fill="none" className="w-6 h-6 sm:w-7 sm:h-7 mx-auto mb-1">
-                    <path d="M20 8C15.6 8 12 11.6 12 16c0 6 8 16 8 16s8-10 8-16c0-4.4-3.6-8-8-8z" stroke="#b8923e" strokeWidth="2.2" />
-                    <circle cx="20" cy="16" r="3" stroke="#b8923e" strokeWidth="2" />
-                    <circle cx="30" cy="12" r="4" stroke="#b8923e" strokeWidth="1.8" />
-                    <path d="M28 12h4M30 10v4" stroke="#b8923e" strokeWidth="1.6" strokeLinecap="round" />
-                  </svg>
-                ),
-                label: "EASE OF\nINVESTMENT",
-              },
-            ].map((item, i) => (
-              <div key={i} className="flex flex-col items-center text-center px-2 sm:px-3 py-4 sm:py-6 hover:bg-[#fcf9ef] transition-colors duration-300">
-                {item.icon}
-                <span className="text-[#866d4f] text-[8px] sm:text-[9px] font-extrabold tracking-[0.1em] sm:tracking-[0.18em] uppercase leading-tight whitespace-pre-line">
-                  {item.label}
-                </span>
-              </div>
-            ))}
-          </div>
-
-          {/* Row 2 */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 divide-x divide-[#d6c89a]">
-            {[
-              {
-                icon: (
-                  <svg viewBox="0 0 40 40" fill="none" className="w-6 h-6 sm:w-7 sm:h-7 mx-auto mb-1">
-                    <rect x="8" y="14" width="24" height="16" rx="2" stroke="#b8923e" strokeWidth="2.2" />
-                    <path d="M14 14v-4a6 6 0 0112 0v4" stroke="#b8923e" strokeWidth="2.2" strokeLinecap="round" />
-                    <circle cx="20" cy="22" r="2.5" stroke="#b8923e" strokeWidth="2" />
-                    <path d="M20 24.5V28" stroke="#b8923e" strokeWidth="1.8" strokeLinecap="round" />
-                  </svg>
-                ),
-                label: "FREEHOLD\nOWNERSHIP",
-              },
-              {
-                icon: (
-                  <svg viewBox="0 0 40 40" fill="none" className="w-6 h-6 sm:w-7 sm:h-7 mx-auto mb-1">
-                    <rect x="8" y="10" width="24" height="20" rx="2" stroke="#b8923e" strokeWidth="2.2" />
-                    <path d="M14 20h12M14 24h8" stroke="#b8923e" strokeWidth="1.8" strokeLinecap="round" />
-                    <path d="M14 15h3l2 5 3-8 2 5 2-2h3" stroke="#b8923e" strokeWidth="1.8" strokeLinecap="round" />
-                  </svg>
-                ),
-                label: "100% TAX FREE\nINCOME",
-              },
-              {
-                icon: (
-                  <svg viewBox="0 0 40 40" fill="none" className="w-6 h-6 sm:w-7 sm:h-7 mx-auto mb-1">
-                    <circle cx="20" cy="20" r="12" stroke="#b8923e" strokeWidth="2.2" />
-                    <path d="M20 8v12l6 4" stroke="#b8923e" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-                    <path d="M12 34l2-3M28 34l-2-3" stroke="#b8923e" strokeWidth="1.8" strokeLinecap="round" />
-                  </svg>
-                ),
-                label: "LONG-TERM\nGOLDEN VISA",
-              },
-              {
-                icon: (
-                  <svg viewBox="0 0 40 40" fill="none" className="w-6 h-6 sm:w-7 sm:h-7 mx-auto mb-1">
-                    <circle cx="20" cy="20" r="12" stroke="#b8923e" strokeWidth="2.2" />
-                    <ellipse cx="20" cy="20" rx="5" ry="12" stroke="#b8923e" strokeWidth="1.8" />
-                    <path d="M8 20h24M10 14h20M10 26h20" stroke="#b8923e" strokeWidth="1.6" strokeLinecap="round" />
-                  </svg>
-                ),
-                label: "WORLDWIDE\nCONNECTIVITY",
-              },
-            ].map((item, i) => (
-              <div key={i} className="flex flex-col items-center text-center px-2 sm:px-3 py-4 sm:py-6 hover:bg-[#fcf9ef] transition-colors duration-300">
-                {item.icon}
-                <span className="text-[#866d4f] text-[8px] sm:text-[9px] font-extrabold tracking-[0.1em] sm:tracking-[0.18em] uppercase leading-tight whitespace-pre-line">
-                  {item.label}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-
       </div>
     </section>
   );

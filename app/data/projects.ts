@@ -39,7 +39,7 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    slug: "dholera-international-airport",
+    slug: "greenz-dholera",
     num: "01",
     title: "GREENZ – Dholera",
     desc: " Premium Plots for Sale in Dholera, Gujarat GREENZ – Dholera offers an excellent opportunity to own land in one of India's emerging smart city regions. With developing infrastructure, expressway connectivity, upcoming airport facilities and growing industrial development, the region holds significant potential for long-term investment.Whether you are planning to build your dream home or invest in land for the future, GREENZ – Dholera is an opportunity to be part of Gujarat's evolving urban landscape. ",
@@ -58,7 +58,7 @@ export const projects: Project[] = [
     ],
     bottomBadge: "Dholera Special Investment Region (DSIR)",
     bottomCta: "Invest Today in Residential & Commercial Plots near Dholera Airport",
-    ctaLabel: "VIEW PLOTS NEAR DHOLERA AIRPORT",
+    ctaLabel: "EXPLORE PLOTS IN DHOLERA",
     detailSections: [
       {
         heading: "GREENZ – Dholera | Location & Development Highlights",
@@ -145,7 +145,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "dholera-metro-rail",
+    slug: "earth-2-dholera",
     num: "02",  
     title: "EARTH-2 Dholera",
     desc: "Premium Plots for Sale in Dholera, Gujarat EARTH-2 Dholera presents an exciting opportunity to own land in one of India's emerging smart city destinations. With modern infrastructure development, enhanced connectivity and growing industrial opportunities in the region, EARTH-2 is an attractive choice for those seeking long-term land investment.Discover the opportunity to secure your own piece of land and become part of Dholera's evolving urban landscape.Own Your Land. Shape Your Future.",
@@ -195,7 +195,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "dholera-smart-city-infrastructure",
+    slug: "earth-4-dholera",
     num: "03",
     title: "EARTH-4 Dholera",
     desc: " Premium Plots for Sale in Dholera, Gujarat EARTH-4 Dholera offers an exciting opportunity to invest in land in one of India's emerging smart city regions. With developing infrastructure, improved connectivity and expanding industrial opportunities, Dholera presents promising potential for long-term investment.    Whether you are looking to build your dream home or diversify your investment portfolio, EARTH-4 provides an opportunity to become part of Dholera's developing landscape.Invest Today. Create a Better Tomorrow.",
@@ -300,7 +300,7 @@ export const projects: Project[] = [
   },
   
    {
-    slug: "dholera-metro-rail",
+    slug: "samridhhi-dholera",
     num: "04",
     title: "Samridhhi Dholera",
     desc: "Premium Plots for Sale in Dholera, Gujarat Samridhhi – Dholera offers an exceptional opportunity to own land in one of India's emerging smart city regions. With developing infrastructure, excellent connectivity potential and growing industrial opportunities, Dholera presents a promising destination for long-term investment.Whether you are planning to build your dream home or create a valuable asset for the future, Samridhhi – Dholera offers an opportunity to be part of Gujarat's evolving development journey.Invest in Land. Build a Prosperous Future.",

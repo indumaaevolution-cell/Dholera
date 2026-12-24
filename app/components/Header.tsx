@@ -1,12 +1,18 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 
 const navLinks = [
   {
     label: "PROJECTS",
-    children: ["Residential Plots", "Commercial Plots", "Villa Plots", "Industrial Plots"],
+    children: [
+      { name: "GREENZ – Dholera", slug: "greenz-dholera" },
+      { name: "EARTH-2 Dholera", slug: "earth-2-dholera" },
+      { name: "EARTH-4 Dholera", slug: "earth-4-dholera" },
+      { name: "Samridhhi Dholera", slug: "samridhhi-dholera" }
+    ],
   },
   {
     label: "DHOLERA ASSIST",
@@ -62,14 +68,14 @@ export default function Header() {
               {/* Dropdown */}
               {openMenu === link.label && (
                 <div className="absolute top-full left-0 mt-1 bg-white rounded-md shadow-lg py-1 min-w-[180px]">
-                  {link.children.map((child) => (
-                    <a
-                      key={child}
-                      href="#"
+                  {link.children.map((child: any) => (
+                    <Link
+                      key={typeof child === 'string' ? child : child.name}
+                      href={typeof child === 'string' ? "#" : `/projects/${child.slug}`}
                       className="block px-4 py-2.5 text-xs text-[#1a1a1a] hover:bg-[#b8923e]/10 hover:text-[#b8923e] hover:pl-5 transition-all duration-200 font-bold tracking-wide border-l-2 border-transparent hover:border-[#b8923e]"
                     >
-                      {child}
-                    </a>
+                      {typeof child === 'string' ? child : child.name}
+                    </Link>
                   ))}
                 </div>
               )}
@@ -79,14 +85,14 @@ export default function Header() {
 
         {/* Desktop CTA buttons */}
         <div className="hidden lg:flex items-center gap-3">
-          <a
-            href="tel:+911234567890"
+          <Link
+            href="/contact"
             className="flex items-center gap-1.5 border border-[#0d1b2e]/40 text-[#0d1b2e] text-[10px] font-bold tracking-widest px-4 py-2 rounded hover:border-[#0d1b2e] transition-colors whitespace-nowrap uppercase"
           >
             CONTACT US
-          </a>
+          </Link>
           <a
-            href="https://wa.me/911234567890"
+            href="https://wa.me/919990347428"
             target="_blank"
             rel="noopener noreferrer"
             className="bg-[#25d366] text-white text-[10px] font-semibold px-4 py-2 rounded hover:bg-[#1ebe5d] transition-colors whitespace-nowrap font-montserrat"
@@ -126,14 +132,15 @@ export default function Header() {
                     {link.label}
                   </h3>
                   <div className="flex flex-col gap-3 pl-2">
-                    {link.children.map((child) => (
-                      <a
-                        key={child}
-                        href="#"
+                    {link.children.map((child: any) => (
+                      <Link
+                        key={typeof child === 'string' ? child : child.name}
+                        href={typeof child === 'string' ? "#" : `/projects/${child.slug}`}
+                        onClick={() => setMobileOpen(false)}
                         className="text-[#666666] text-sm font-inter hover:text-[#b8923e]"
                       >
-                        {child}
-                      </a>
+                        {typeof child === 'string' ? child : child.name}
+                      </Link>
                     ))}
                   </div>
                 </div>
@@ -141,14 +148,15 @@ export default function Header() {
             </div>
 
             <div className="mt-auto pt-10 flex flex-col gap-4">
-              <a
-                href="tel:+911234567890"
+              <Link
+                href="/contact"
+                onClick={() => setMobileOpen(false)}
                 className="flex items-center justify-center gap-2 border border-[#0d1b2e] text-[#0d1b2e] py-4 rounded-xl font-bold text-xs tracking-widest uppercase font-montserrat"
               >
                 Contact Us
-              </a>
+              </Link>
               <a
-                href="https://wa.me/911234567890"
+                href="https://wa.me/919990347428"
                 className="flex items-center justify-center gap-2 bg-[#25d366] text-white py-4 rounded-xl font-bold text-xs tracking-widest uppercase font-montserrat shadow-lg shadow-green-200"
               >
                 WhatsApp Chat

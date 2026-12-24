@@ -45,46 +45,58 @@ export default function FaqSection() {
         </h2>
 
         {/* Accordion */}
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-4">
           {faqs.map((faq, i) => (
             <div
               key={i}
-              className="border border-gray-200 rounded-sm overflow-hidden"
+              className={`group bg-white rounded-2xl border transition-all duration-300 ${
+                openIndex === i 
+                ? "border-blue-100 shadow-xl shadow-blue-50/50" 
+                : "border-gray-100 shadow-sm hover:shadow-md hover:border-gray-200"
+              }`}
             >
               {/* Row */}
               <button
                 onClick={() => toggle(i)}
-                className="w-full flex items-center justify-between px-5 py-4 bg-[#f7f7f7] hover:bg-gray-100 transition-colors text-left"
+                className="w-full flex items-center justify-between px-6 py-5 text-left"
               >
-                <span className="text-[#2d2d2d] text-sm font-normal">
+                <span className={`text-sm sm:text-base font-bold transition-colors duration-300 ${
+                  openIndex === i ? "text-blue-600" : "text-[#0f172a]"
+                }`}>
                   {faq.question}
                 </span>
-                {/* Arrow icon — rotates when open */}
-                <svg
-                  className={`w-4 h-4 text-[#b8923e] flex-shrink-0 transition-transform duration-300 ${
-                    openIndex === i ? "rotate-90" : ""
-                  }`}
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth={2}
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M17 8l4 4-4 4M3 12h18"
-                  />
-                </svg>
+                {/* Arrow icon — rotates and changes bg when open */}
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300 ${
+                  openIndex === i ? "bg-blue-600 text-white rotate-180" : "bg-gray-50 text-gray-400 group-hover:bg-gray-100"
+                }`}>
+                  <svg
+                    className="w-4 h-4"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    strokeWidth={2.5}
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M19 9l-7 7-7-7"
+                    />
+                  </svg>
+                </div>
               </button>
 
               {/* Answer */}
-              {openIndex === i && (
-                <div className="px-5 py-4 bg-white border-t border-gray-100">
-                  <p className="text-[#5a5a5a] text-sm leading-relaxed">
+              <div 
+                className={`overflow-hidden transition-all duration-300 ease-in-out ${
+                  openIndex === i ? "max-h-[500px]" : "max-h-0"
+                }`}
+              >
+                <div className="px-6 pb-6 pt-2 border-t border-gray-50">
+                  <p className="text-gray-500 text-sm sm:text-base leading-relaxed">
                     {faq.answer}
                   </p>
                 </div>
-              )}
+              </div>
             </div>
           ))}
         </div>
