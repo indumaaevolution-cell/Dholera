@@ -79,66 +79,67 @@ export default function Home() {
           </h2>
         </div>
 
-        <div className="max-w-5xl mx-auto">
-          {projects.map((project, i) => (
-            <div key={project.num} className="relative flex flex-col md:grid md:grid-cols-[1fr_100px_1fr] items-center gap-0 mb-16">
+        <div className="max-w-6xl mx-auto px-4">
+          {projects.map((project, i) => {
+            const isBlue = project.num === "01" || project.num === "02" || project.num === "03"; // Apply blue theme if needed, or based on image 2
+            const accentColor = i % 2 === 0 ? "#2563eb" : "#2563eb"; // Using blue like image 2
+            const lightAccent = i % 2 === 0 ? "#2563eb1a" : "#2563eb1a";
 
-              {/* Image */}
-              <div className={`w-full ${project.flip ? "md:order-3" : "md:order-1"}`}>
-                <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden shadow-md">
-                  <Image
-                    src={project.image}
-                    alt={project.title}
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 768px) 100vw, 420px"
-                  />
+            return (
+              <div key={project.num} className="relative flex flex-col md:grid md:grid-cols-[1fr_120px_1fr] items-center gap-0 mb-20">
+
+                {/* Vertical Line — absolute background */}
+                <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-px bg-gray-100 -translate-x-1/2 z-0" />
+
+                {/* Left Side */}
+                <div className={`w-full z-10 ${project.flip ? "md:order-3" : "md:order-1"}`}>
+                  <div className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden shadow-lg border border-gray-100">
+                    <Image
+                      src={project.image}
+                      alt={project.title}
+                      fill
+                      className="object-cover transition-transform duration-700 hover:scale-110"
+                      sizes="(max-width: 768px) 100vw, 500px"
+                    />
+                  </div>
                 </div>
-              </div>
 
-              {/* Center — vertical line + circle */}
-              <div className="hidden md:flex flex-col items-center self-stretch py-2">
-                {i > 0 && <div className="w-px flex-1 bg-[#b03570]/20 mb-2" />}
-                {i === 0 && <div className="flex-1" />}
-                <div className="w-20 h-20 rounded-full bg-[#b03570] border-4 border-[#b03570]/20 flex items-center justify-center shadow-lg flex-shrink-0 z-10">
-                  <span className="text-white text-lg font-extrabold tracking-wide">{project.num}</span>
-                </div>
-                {i < projects.length - 1 && (
-                  <>
-                    <div className="w-px h-8 bg-[#b03570]/20 mt-2" />
-                    <div className="w-3 h-3 rounded-full border-2 border-[#b03570]/40 flex-shrink-0" />
-                    <div className="w-px flex-1 bg-[#b03570]/20 mt-2" />
-                  </>
-                )}
-                {i === projects.length - 1 && <div className="flex-1" />}
-              </div>
-
-              {/* Text */}
-              <div className={`w-full flex flex-col justify-center pt-6 md:pt-0 ${project.flip ? "md:order-1" : "md:order-3"}`}>
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="md:hidden w-8 h-8 rounded-full bg-[#b03570] flex items-center justify-center text-white text-[10px] font-bold">
+                {/* Center — Number Circle */}
+                <div className="md:order-2 flex flex-col items-center justify-center self-stretch z-20">
+                  <div 
+                    className="w-16 h-16 rounded-full flex items-center justify-center shadow-xl border-4 border-white text-white font-bold text-xl"
+                    style={{ backgroundColor: accentColor }}
+                  >
                     {project.num}
                   </div>
-                  <h3 className="text-[#0d1b2e] text-lg sm:text-xl font-extrabold">
+                  {/* Smaller dot below for timeline feel */}
+                  {i < projects.length - 1 && (
+                    <div className="mt-8 w-4 h-4 rounded-full border-2 border-blue-400 bg-white hidden md:block" />
+                  )}
+                </div>
+
+                {/* Right Side — Text Content */}
+                <div className={`w-full flex flex-col justify-center px-4 md:px-10 py-6 md:py-0 z-10 text-left items-start ${project.flip ? "md:order-1" : "md:order-3"}`}>
+                  <h3 className="text-[#0d1b2e] text-2xl md:text-3xl font-extrabold mb-4 leading-tight">
                     {project.title}
                   </h3>
+                  <p className="text-[#5a5a5a] text-sm md:text-base leading-relaxed mb-6 font-medium max-w-lg">
+                    {project.desc}
+                  </p>
+                  <Link
+                    href={`/projects/${project.slug}`}
+                    className="inline-flex items-center gap-3 bg-[#2563eb] text-white text-sm font-bold tracking-widest uppercase px-8 py-3.5 rounded-lg shadow-md hover:bg-[#1d4ed8] hover:shadow-lg transition-all group"
+                  >
+                    READ MORE
+                    <svg className="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    </svg>
+                  </Link>
                 </div>
-                <p className="text-[#5a5a5a] text-sm leading-relaxed mb-5">
-                  {project.desc}
-                </p>
-                <Link
-                  href={`/projects/${project.slug}`}
-                  className="inline-flex items-center gap-2 bg-[#b03570] text-white text-xs font-bold tracking-widest uppercase px-6 py-3 w-fit hover:bg-[#92295d] transition-colors"
-                >
-                  READ MORE
-                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14M12 5l7 7-7 7" />
-                  </svg>
-                </Link>
-              </div>
 
-            </div>
-          ))}
+              </div>
+            );
+          })}
         </div>
       </div>
 
