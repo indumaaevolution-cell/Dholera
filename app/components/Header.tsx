@@ -38,7 +38,7 @@ export default function Header() {
             alt="Indumaa Evolution"
             width={120}
             height={30}
-            className="object-contain sm:w-[140px] sm:h-[35px] md:w-[160px] md:h-[40px]"
+            className="object-contain w-[100px] h-[25px] sm:w-[140px] sm:h-[35px] md:w-[160px] md:h-[40px]"
             priority
           />
         </div>

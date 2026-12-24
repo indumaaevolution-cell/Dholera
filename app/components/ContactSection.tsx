@@ -45,7 +45,7 @@ export default function ContactSection() {
   };
 
   return (
-    <section className="w-full relative font-sans min-h-[520px] flex items-stretch">
+    <section className="w-full relative font-sans min-h-[600px] md:min-h-[520px] flex items-stretch">
       {/* Background city image */}
       <div className="absolute inset-0">
         <Image
@@ -75,7 +75,7 @@ export default function ContactSection() {
         </div>
 
         {/* Right form card */}
-        <div className="w-full md:w-[480px] bg-white/95 backdrop-blur-sm shadow-2xl p-5 sm:p-7 flex flex-col gap-3">
+        <div className="w-full max-w-[480px] md:w-[480px] bg-white/95 backdrop-blur-sm shadow-2xl p-5 sm:p-7 flex flex-col gap-3">
 
           {/* Row 1: First + Last name */}
           <div className="grid grid-cols-2 gap-3">

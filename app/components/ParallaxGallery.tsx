@@ -100,15 +100,11 @@ export default function ParallaxGallery({ slides = defaultSlides, showFeaturedHe
     <div
       ref={sectionRef}
       className="relative w-full"
-      style={{
-        height: `${outerPx}px`,
-        backgroundColor: '#f6f3ea',
-      }}
+      style={{ height: `${outerPx}px`, backgroundColor: "#f8f5ed" }}
     >
       <div
         ref={stickyRef}
-        className="sticky top-16 sm:top-20 w-full overflow-hidden"
-        style={{ height: 'calc(100svh - 4rem)' }}
+        className="sticky top-16 sm:top-20 w-full overflow-hidden h-[60vh] sm:h-[calc(100svh-4rem)] lg:h-[calc(100svh-5rem)]"
       >
         {/* Image slides — highest z-index first */}
         {slides.map((slide, i) => (

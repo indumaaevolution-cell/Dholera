@@ -23,7 +23,7 @@ const mediaLinks = ["News", "Video", "Blog", "Investment", "Golden Visa", "FAQs"
 function FooterCol({ title, links }: { title: string; links: string[] }) {
   return (
     <div className="flex flex-col gap-3">
-      <h4 className="text-[#1a1a1a] text-[11px] font-bold tracking-[0.2em] uppercase mb-1 font-montserrat">
+      <h4 className="text-[#b03570] text-[11px] font-bold tracking-[0.2em] uppercase mb-1 font-montserrat border-b border-[#b03570]/20 pb-2">
         {title}
       </h4>
       <div className="flex flex-col gap-2">
@@ -31,7 +31,7 @@ function FooterCol({ title, links }: { title: string; links: string[] }) {
           <a
             key={link}
             href="#"
-            className="text-[#333333] text-[11px] font-bold tracking-[0.05em] uppercase hover:text-[#b8923e] hover:translate-x-1 transition-all duration-300 leading-tight font-inter"
+            className="text-[#444] text-[11px] font-semibold tracking-[0.05em] uppercase hover:text-[#b03570] hover:translate-x-1 transition-all duration-300 leading-tight font-inter"
           >
             {link}
           </a>
@@ -131,7 +131,7 @@ export default function Footer() {
       </div>
 
       {/* ── Main link grid ── */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-10 md:pl-24 py-10 sm:py-16 grid grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-16 border-b border-[#0d1b2e]/10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-10 py-10 sm:py-16 grid grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-12 border-b border-[#0d1b2e]/10">
         <FooterCol title="About Us" links={aboutLinks} />
         <FooterCol title="Projects" links={projectLinks} />
         <FooterCol title="Dholera Assist" links={assistLinks} />

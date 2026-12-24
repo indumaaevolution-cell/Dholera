@@ -26,3 +26,20 @@ body {
   color: var(--foreground);
   font-family: var(--font-lexend), system-ui, sans-serif;
 }
+
+.video-background {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  
+  /* Robust 16:9 Cover Logic */
+  width: 100vw !important;
+  height: 56.25vw !important; /* 100 / 1.777 */
+  min-height: 100% !important;
+  min-width: 177.77vh !important; /* 100 * 1.777 */
+  
+  pointer-events: none;
+  border: none;
+  max-width: none !important;
+}

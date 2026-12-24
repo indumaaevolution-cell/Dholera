@@ -35,7 +35,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
           {/* Left — image panel */}
           <div className="w-full md:w-[52%] flex-shrink-0">
-            <div className="relative w-full rounded-2xl overflow-hidden shadow-xl" style={{ minHeight: '480px', height: '520px' }}>
+            <div className="relative w-full rounded-2xl overflow-hidden shadow-xl aspect-[4/3] sm:aspect-video md:aspect-auto md:h-[520px] min-h-[300px] md:min-h-[480px]">
               <Image
                 src={project.image}
                 alt={project.title}
@@ -44,33 +44,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 sizes="(max-width: 768px) 100vw, 46vw"
                 priority
               />
-              {/* Top subtitle badge */}
-              <div className="absolute top-4 left-0 right-0 flex justify-center px-4">
-                <div className="bg-[#0d1b2e]/80 backdrop-blur-sm text-white text-[10px] font-bold tracking-[0.2em] uppercase px-4 py-1.5 rounded text-center">
-                  — {project.subtitle} —
-                </div>
-              </div>
-              {/* Stats row */}
-              <div className="absolute bottom-10 left-0 right-0 px-3">
-                <div className="bg-white/95 backdrop-blur-sm rounded-lg p-2 grid grid-cols-4 gap-1">
-                  {project.stats.map((s) => (
-                    <div key={s.label} className="flex flex-col items-center text-center px-1">
-                      <span className="text-sm mb-0.5">{s.icon}</span>
-                      <span className="text-[#b03570] text-[11px] font-extrabold leading-tight">{s.value}</span>
-                      <span className="text-[#666] text-[9px] leading-tight">{s.label}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              {/* Bottom bar */}
-              <div className="absolute bottom-0 left-0 right-0 bg-[#0d1b2e] flex items-center justify-between gap-2 px-3 py-2">
-                <span className="text-[#c9a84c] text-[9px] font-bold tracking-wide uppercase">
-                  {project.bottomBadge}
-                </span>
-                <span className="text-[#4ade80] text-[9px] font-bold tracking-wide uppercase text-right">
-                  📈 {project.bottomCta}
-                </span>
-              </div>
+              {/* no overlays */}
             </div>
           </div>
 

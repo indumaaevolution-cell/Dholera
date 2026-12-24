@@ -36,29 +36,23 @@ export default function Home() {
     <section className="w-full font-sans m-0 p-0">
 
       {/* ── Hero Section (YouTube Video) ── */}
-      <div className="relative w-full overflow-hidden mt-16 sm:mt-20" style={{ height: 'calc(100vh - 4rem)', backgroundColor: '#f8f5ed' }}>
+      <div className="relative w-full overflow-hidden mt-16 sm:mt-20 h-[50vh] sm:h-[calc(100dvh-4rem)] lg:h-[calc(100dvh-5rem)] bg-black">
         <iframe
-          src="https://www.youtube.com/embed/YIAZ7DmjHD8?autoplay=1&mute=1&loop=1&playlist=YIAZ7DmjHD8&controls=0&showinfo=0&rel=0&modestbranding=1"
+          src="https://www.youtube.com/embed/YIAZ7DmjHD8?autoplay=1&mute=1&loop=1&playlist=YIAZ7DmjHD8&controls=0&showinfo=0&rel=0&modestbranding=1&enablejsapi=1&origin=https://dholera-website.vercel.app"
           allow="autoplay; encrypted-media"
           allowFullScreen
+          className="video-background"
           style={{
-            border: 'none',
-            position: 'absolute',
-            top: '50%',
-            left: '50%',
-            width: '100vw',
-            height: '56.25vw',
-            minHeight: '100%',
-            minWidth: '177.78vh',
-            transform: 'translate(-50%, -50%)',
-            filter: 'brightness(1.8)',
+            filter: 'brightness(1.1)',
           }}
         />
+        {/* Overlay to catch clicks */}
+        <div className="absolute inset-0 z-10 bg-black/5" />
       </div>
 
       {/* ── Latest Launch banner ── */}
       <div className="bg-white py-8 sm:py-28 px-4 sm:px-6 flex flex-col items-center text-center border-b border-gray-100">
-        <div className="w-full flex justify-end mb-4 sm:mb-6">
+        <div className="w-full max-w-7xl flex justify-end mb-4 sm:mb-6">
           <span className="text-[9px] sm:text-[10px] text-gray-400 tracking-[0.2em] uppercase">
             Offer valid till 15<sup>th</sup> Dec 2026
           </span>
@@ -103,7 +97,7 @@ export default function Home() {
               </div>
 
               {/* Center — vertical line + circle */}
-              <div className="md:order-2 flex flex-col items-center self-stretch py-2">
+              <div className="hidden md:flex flex-col items-center self-stretch py-2">
                 {i > 0 && <div className="w-px flex-1 bg-[#b03570]/20 mb-2" />}
                 {i === 0 && <div className="flex-1" />}
                 <div className="w-20 h-20 rounded-full bg-[#b03570] border-4 border-[#b03570]/20 flex items-center justify-center shadow-lg flex-shrink-0 z-10">
@@ -120,10 +114,15 @@ export default function Home() {
               </div>
 
               {/* Text */}
-              <div className={`w-full flex flex-col justify-center ${project.flip ? "md:order-1" : "md:order-3"}`}>
-                <h3 className="text-[#0d1b2e] text-lg sm:text-xl font-extrabold mb-3">
-                  {project.title}
-                </h3>
+              <div className={`w-full flex flex-col justify-center pt-6 md:pt-0 ${project.flip ? "md:order-1" : "md:order-3"}`}>
+                <div className="flex items-center gap-3 mb-3">
+                  <div className="md:hidden w-8 h-8 rounded-full bg-[#b03570] flex items-center justify-center text-white text-[10px] font-bold">
+                    {project.num}
+                  </div>
+                  <h3 className="text-[#0d1b2e] text-lg sm:text-xl font-extrabold">
+                    {project.title}
+                  </h3>
+                </div>
                 <p className="text-[#5a5a5a] text-sm leading-relaxed mb-5">
                   {project.desc}
                 </p>

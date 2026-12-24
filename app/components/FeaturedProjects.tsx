@@ -77,8 +77,7 @@ export default function FeaturedProjects() {
     >
       <div
         ref={stickyRef}
-        className="sticky top-16 sm:top-20 w-full overflow-hidden"
-        style={{ height: 'calc(100svh - 4rem)' }}
+        className="sticky top-16 sm:top-20 w-full overflow-hidden h-[60vh] sm:h-[calc(100svh-4rem)] lg:h-[calc(100svh-5rem)]"
       >
         {/* Panel 0: FEATURED / PROJECTS heading — clips away first */}
         <div
