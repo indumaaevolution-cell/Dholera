@@ -76,36 +76,6 @@ export default function ContactSection({ showBanner = false }: { showBanner?: bo
           </p>
         </div>
 
-        {/* Bottom Image Section (Niche image add karo) */}
-        {showBanner && (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
-            <div className="relative aspect-video rounded-2xl overflow-hidden shadow-md group">
-                <Image src="/airport.png" alt="Airport" fill className="object-cover transition-transform group-hover:scale-110" />
-                <div className="absolute bottom-0 left-0 right-0 p-3 bg-black/40 backdrop-blur-sm text-white text-[9px] font-bold uppercase tracking-widest text-center">International Airport</div>
-            </div>
-            <div className="relative aspect-video rounded-2xl overflow-hidden shadow-md group">
-                <Image src="/metro.jpg" alt="Metro" fill className="object-cover transition-transform group-hover:scale-110" />
-                <div className="absolute bottom-0 left-0 right-0 p-3 bg-black/40 backdrop-blur-sm text-white text-[9px] font-bold uppercase tracking-widest text-center">Metro Corridor</div>
-            </div>
-            <div className="relative aspect-video rounded-2xl overflow-hidden shadow-md group">
-                <Image src="/villas.png" alt="Villas" fill className="object-cover transition-transform group-hover:scale-110" />
-                <div className="absolute bottom-0 left-0 right-0 p-3 bg-black/40 backdrop-blur-sm text-white text-[9px] font-bold uppercase tracking-widest text-center">Smart Living</div>
-            </div>
-            {/* Additional Row */}
-            <div className="relative aspect-video rounded-2xl overflow-hidden shadow-md group">
-                <Image src="/tata-gate.png" alt="Industrial Hub" fill className="object-cover transition-transform group-hover:scale-110" />
-                <div className="absolute bottom-0 left-0 right-0 p-3 bg-black/40 backdrop-blur-sm text-white text-[9px] font-bold uppercase tracking-widest text-center">Industrial Hub</div>
-            </div>
-            <div className="relative aspect-video rounded-2xl overflow-hidden shadow-md group">
-                <Image src="/modi-tata.png" alt="Government Vision" fill className="object-cover transition-transform group-hover:scale-110" />
-                <div className="absolute bottom-0 left-0 right-0 p-3 bg-black/40 backdrop-blur-sm text-white text-[9px] font-bold uppercase tracking-widest text-center">Government Vision</div>
-            </div>
-            <div className="relative aspect-video rounded-2xl overflow-hidden shadow-md group">
-                <Image src="/micro1.jpg" alt="Infrastructure" fill className="object-cover transition-transform group-hover:scale-110" />
-                <div className="absolute bottom-0 left-0 right-0 p-3 bg-black/40 backdrop-blur-sm text-white text-[9px] font-bold uppercase tracking-widest text-center">Infrastructure</div>
-            </div>
-          </div>
-        )}
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
           
