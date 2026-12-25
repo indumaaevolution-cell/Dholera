@@ -2,7 +2,7 @@ import Image from "next/image";
 
 export default function FounderSection() {
   return (
-    <section className="w-full bg-[#fcf9f2] py-16 sm:py-24 px-6 sm:px-10 border-y border-[#d6c89a]/30 relative overflow-hidden">
+    <section id="about" className="w-full bg-[#fcf9f2] py-16 sm:py-24 px-6 sm:px-10 border-y border-[#d6c89a]/30 relative overflow-hidden">
       <div className="absolute top-0 right-0 w-64 h-64 sm:w-96 sm:h-96 bg-[#b8923e]/5 rounded-full blur-3xl -mr-32 -mt-32 sm:-mr-48 sm:-mt-48" />
 
       <div className="max-w-6xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-12 sm:gap-16 relative z-10">

@@ -25,7 +25,7 @@ const galleryItems = [
 
 export default function GallerySection() {
   return (
-    <section className="w-full bg-[#f7f1e4] font-sans py-6 sm:py-10 px-4 sm:px-6">
+    <section id="gallery" className="w-full bg-[#f7f1e4] font-sans py-6 sm:py-10 px-4 sm:px-6">
       <div className="max-w-7xl mx-auto">
 
         <div className="text-center mb-6 sm:mb-8">

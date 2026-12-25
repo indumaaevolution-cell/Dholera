@@ -30,40 +30,41 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       </div>
 
       {/* ── Hero: image + description ── */}
-      <div className="px-4 sm:px-6 lg:px-10 max-w-7xl mx-auto pb-12">
-        <div className="flex flex-col md:flex-row gap-8 md:gap-12 items-start">
+      <div className="px-4 sm:px-6 lg:px-10 max-w-7xl mx-auto pb-8 sm:pb-12">
+        <div className="flex flex-col md:flex-row gap-6 md:gap-12 items-start">
 
-          {/* Left — image panel */}
+          {/* Image panel */}
           <div className="w-full md:w-[52%] flex-shrink-0">
-            <div className="relative w-full rounded-2xl overflow-hidden shadow-xl aspect-[4/3] sm:aspect-video md:aspect-auto md:h-[520px] min-h-[300px] md:min-h-[480px]">
+            <div className="relative w-full rounded-2xl overflow-hidden shadow-xl"
+              style={{ height: 'min(60vw, 520px)', minHeight: '240px' }}
+            >
               <Image
                 src={project.image}
                 alt={project.title}
                 fill
                 className="object-cover object-center"
-                sizes="(max-width: 768px) 100vw, 46vw"
+                sizes="(max-width: 768px) 100vw, 52vw"
                 priority
               />
-              {/* no overlays */}
             </div>
           </div>
 
-          {/* Right — content */}
-          <div className="flex-1 flex flex-col justify-center pt-4 md:pt-8">
-            <h1 className="text-[#0d1b2e] text-3xl sm:text-4xl font-extrabold mb-6 leading-tight">
+          {/* Content */}
+          <div className="flex-1 flex flex-col justify-center pt-2 md:pt-8">
+            <h1 className="text-[#0d1b2e] text-2xl sm:text-3xl md:text-4xl font-extrabold mb-4 leading-tight">
               {project.title}
             </h1>
-            <div className="space-y-4 mb-8">
+            <div className="space-y-3 mb-6">
               {project.description.map((para, i) => (
                 <p key={i} className="text-[#444] text-sm sm:text-base leading-relaxed">
                   {para}
                 </p>
               ))}
             </div>
-            <div className="flex flex-col sm:flex-row gap-4 mt-8">
+            <div className="flex flex-col sm:flex-row gap-3 mt-4">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 bg-[#b03570] text-white text-xs font-bold tracking-widest uppercase px-8 py-4 w-fit hover:bg-[#92295d] transition-colors"
+                className="inline-flex items-center justify-center gap-2 bg-[#b03570] text-white text-xs font-bold tracking-widest uppercase px-6 py-3.5 hover:bg-[#92295d] transition-colors"
               >
                 {project.ctaLabel}
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
@@ -71,12 +72,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 </svg>
               </Link>
               <a
-                href="/Indumaa_Evolution_Brochure_4K.pdf"
-                download="Indumaa_Evolution_Brochure_4K.pdf"
-                className="inline-flex items-center gap-2 bg-[#b03570] text-white text-xs font-bold tracking-widest uppercase px-8 py-4 w-fit hover:bg-[#92295d] transition-colors"
+                href={project.brochurePdf ?? "/Indumaa_Evolution_Brochure_4K.pdf"}
+                download
+                className="inline-flex items-center justify-center gap-2 bg-[#b03570] text-white text-xs font-bold tracking-widest uppercase px-6 py-3.5 hover:bg-[#92295d] transition-colors"
               >
                 DOWNLOAD BROCHURE
-                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                 </svg>
               </a>
@@ -88,16 +89,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
       {/* ── Detail Sections ── */}
       {project.detailSections && project.detailSections.length > 0 && (
-        <div className="border-t border-gray-100 px-4 sm:px-6 lg:px-10 max-w-7xl mx-auto py-12 space-y-12">
+        <div className="border-t border-gray-100 px-4 sm:px-6 lg:px-10 max-w-7xl mx-auto py-8 sm:py-12 space-y-10 sm:space-y-12">
           {project.detailSections.map((section, si) => (
             <div key={si}>
-
-              {/* Section heading */}
-              <h2 className="text-[#0d1b2e] text-xl sm:text-2xl font-extrabold mb-3">
+              <h2 className="text-[#0d1b2e] text-lg sm:text-xl md:text-2xl font-extrabold mb-3">
                 {section.heading}
               </h2>
-
-              {/* Intro paragraph */}
               {section.intro && (
                 <div className="text-[#444] text-sm leading-relaxed mb-4 space-y-1">
                   {section.intro.split('\n').map((line, li) => (
@@ -105,32 +102,21 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                   ))}
                 </div>
               )}
-
-              {/* Top-level bullets */}
               {section.bullets && section.bullets.length > 0 && (
                 <ul className="space-y-2 mb-5">
                   {section.bullets.map((b, bi) => (
                     <li key={bi} className="flex items-start gap-2 text-sm text-[#333]">
                       <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#333] flex-shrink-0" />
-                      <span>
-                        <strong>{b.bold}</strong>
-                        {b.rest}
-                      </span>
+                      <span><strong>{b.bold}</strong>{b.rest}</span>
                     </li>
                   ))}
                 </ul>
               )}
-
-              {/* Highlight box */}
               {section.highlight && !section.subsections && (
-                <div className="border-l-4 border-[#b03570]/40 bg-[#fdf4f8] px-5 py-4 rounded-r-lg mb-5">
-                  <p className="text-sm text-[#333] leading-relaxed">
-                    {section.highlight}
-                  </p>
+                <div className="border-l-4 border-[#b03570]/40 bg-[#fdf4f8] px-4 py-3 sm:px-5 sm:py-4 rounded-r-lg mb-5">
+                  <p className="text-xs sm:text-sm text-[#333] leading-relaxed">{section.highlight}</p>
                 </div>
               )}
-
-              {/* Subsections */}
               {section.subsections && section.subsections.map((sub, ssi) => (
                 <div key={ssi} className="mt-4">
                   {sub.subheading && (
@@ -144,31 +130,55 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                       {sub.bullets.map((b, bi) => (
                         <li key={bi} className="flex items-start gap-2 text-sm text-[#333]">
                           <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#333] flex-shrink-0" />
-                          <span>
-                            <strong>{b.bold}</strong>
-                            {b.rest}
-                          </span>
+                          <span><strong>{b.bold}</strong>{b.rest}</span>
                         </li>
                       ))}
                     </ul>
                   )}
                 </div>
               ))}
-
-              {/* Highlight box after subsections */}
               {section.highlight && section.subsections && (
-                <div className="border-l-4 border-[#b03570]/40 bg-[#fdf4f8] px-5 py-4 rounded-r-lg mt-4">
-                  <p className="text-sm text-[#333] leading-relaxed">
-                    {section.highlight}
-                  </p>
+                <div className="border-l-4 border-[#b03570]/40 bg-[#fdf4f8] px-4 py-3 sm:px-5 sm:py-4 rounded-r-lg mt-4">
+                  <p className="text-xs sm:text-sm text-[#333] leading-relaxed">{section.highlight}</p>
                 </div>
               )}
-
-              {/* Highlight at section bottom (if subsections exist) */}
-              {section.subsections && section.highlight && null /* already rendered above */}
-
             </div>
           ))}
+        </div>
+      )}
+
+      {/* ── Explore Plots in Dholera ── */}
+      {project.exploreImages && project.exploreImages.length > 0 && (
+        <div className="bg-[#f8f5ed] px-4 sm:px-6 lg:px-10 max-w-7xl mx-auto py-10 sm:py-14">
+          <div className="mb-8 sm:mb-10">
+            <p className="text-[#b03570] text-[10px] sm:text-xs font-bold tracking-[0.3em] uppercase mb-2">
+              GALLERY
+            </p>
+            <h2 className="text-[#0d1b2e] text-xl sm:text-2xl md:text-3xl font-extrabold">
+              Explore Plots in Dholera
+            </h2>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
+            {project.exploreImages.map((img, idx) => (
+              <div
+                key={idx}
+                className="relative rounded-xl overflow-hidden shadow-md group"
+                style={{ aspectRatio: '4/3' }}
+              >
+                <Image
+                  src={img.src}
+                  alt={img.label}
+                  fill
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  sizes="(max-width: 640px) 50vw, 33vw"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="absolute bottom-0 left-0 right-0 p-3 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                  <span className="text-white text-xs font-semibold">{img.label}</span>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
       )}
 

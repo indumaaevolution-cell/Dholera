@@ -34,6 +34,8 @@ export interface Project {
   bottomBadge: string;
   bottomCta: string;
   ctaLabel: string;
+  brochurePdf?: string;
+  exploreImages?: { src: string; label: string }[];
   detailSections?: DetailSection[];
 }
 
@@ -59,6 +61,14 @@ export const projects: Project[] = [
     bottomBadge: "Dholera Special Investment Region (DSIR)",
     bottomCta: "Invest Today in Residential & Commercial Plots near Dholera Airport",
     ctaLabel: "EXPLORE PLOTS IN DHOLERA",
+    exploreImages: [
+      { src: "/Greenz_16-9_4K.png",        label: "Greenz Master Plan" },
+      { src: "/image copy 5.png",           label: "Greenz Entrance" },
+      { src: "/micro1.jpg",                 label: "Site View" },
+      { src: "/way1.jpg",                   label: "Road Connectivity" },
+      { src: "/airport_page-0001.jpg",      label: "Airport Proximity" },
+      { src: "/page-1.jpg",                 label: "Development Zone" },
+    ],
     detailSections: [
       {
         heading: "GREENZ – Dholera | Location & Development Highlights",
@@ -149,7 +159,7 @@ export const projects: Project[] = [
     num: "02",  
     title: "EARTH-2 Dholera",
     desc: "Premium Plots for Sale in Dholera, Gujarat EARTH-2 Dholera presents an exciting opportunity to own land in one of India's emerging smart city destinations. With modern infrastructure development, enhanced connectivity and growing industrial opportunities in the region, EARTH-2 is an attractive choice for those seeking long-term land investment.Discover the opportunity to secure your own piece of land and become part of Dholera's evolving urban landscape.Own Your Land. Shape Your Future.",
-    image: "/metro.jpg",
+    image: "/image copy 6.png",
     flip: true,
     subtitle: "Smart City's Urban Backbone",
     description: [
@@ -164,6 +174,14 @@ export const projects: Project[] = [
     bottomBadge: "Dholera Special Investment Region (DSIR)",
     bottomCta: "Invest Today in Plots near Metro Corridor",
     ctaLabel: "VIEW PLOTS NEAR METRO CORRIDOR",
+    exploreImages: [
+      { src: "/Earth-2_16-9_4K.png",   label: "EARTH-2 Aerial View" },
+      { src: "/Earth--2.jpeg",          label: "EARTH-2 Project" },
+      { src: "/image2.png",             label: "Plot Layout" },
+      { src: "/image4.png",             label: "Green Spaces" },
+      { src: "/smart-city.png",         label: "Smart City Vision" },
+      { src: "/metro.jpg",              label: "Metro Connectivity" },
+    ],
     detailSections: [
       {
         heading: "EARTH-2 Dholera — Premium Plotted Development",
@@ -199,9 +217,10 @@ export const projects: Project[] = [
     num: "03",
     title: "EARTH-4 Dholera",
     desc: " Premium Plots for Sale in Dholera, Gujarat EARTH-4 Dholera offers an exciting opportunity to invest in land in one of India's emerging smart city regions. With developing infrastructure, improved connectivity and expanding industrial opportunities, Dholera presents promising potential for long-term investment.    Whether you are looking to build your dream home or diversify your investment portfolio, EARTH-4 provides an opportunity to become part of Dholera's developing landscape.Invest Today. Create a Better Tomorrow.",
-    image: "/smart-city.png",
+    image: "/image copy 7.png",
     flip: false,
     subtitle: "India's First Greenfield Smart City",
+    brochurePdf: "/Earth_4_Updated.pdf",
     description: [
       "Premium Plots for Sale in Dholera, GujaratEARTH-4 Dholera by Indumaa Evolution offers an exciting opportunity to own land in Gujarat's emerging smart city region. With modern infrastructure development, enhanced connectivity and growing industrial opportunities, EARTH-4 presents a promising destination for long-term land investment.Whether you are planning to build your dream home, diversify your investment portfolio or create a valuable asset for future generations, EARTH-4 Dholera offers an opportunity to be part of Gujarat's evolving urban landscape.Secure Your Land Today. Build Your Future Tomorrow.",
     ],
@@ -214,6 +233,14 @@ export const projects: Project[] = [
     bottomBadge: "Dholera Special Investment Region (DSIR)",
     bottomCta: "Invest Today in Residential & Commercial Plots",
     ctaLabel: "VIEW PLOTS IN SMART CITY",
+    exploreImages: [
+      { src: "/smart-city.png",        label: "EARTH-4 Smart City" },
+      { src: "/image copy 4.png",      label: "Project Amenities" },
+      { src: "/tata-gate.png",         label: "Tata Electronics Zone" },
+      { src: "/airport.png",           label: "Airport Proximity" },
+      { src: "/way1.jpg",              label: "Road Infrastructure" },
+      { src: "/modi-tata.png",         label: "Government Backing" },
+    ],
     detailSections: [
       {
         heading: "EARTH-4 Dholera – Project & Investment Highlights",
@@ -304,9 +331,10 @@ export const projects: Project[] = [
     num: "04",
     title: "Samridhhi Dholera",
     desc: "Premium Plots for Sale in Dholera, Gujarat Samridhhi – Dholera offers an exceptional opportunity to own land in one of India's emerging smart city regions. With developing infrastructure, excellent connectivity potential and growing industrial opportunities, Dholera presents a promising destination for long-term investment.Whether you are planning to build your dream home or create a valuable asset for the future, Samridhhi – Dholera offers an opportunity to be part of Gujarat's evolving development journey.Invest in Land. Build a Prosperous Future.",
-    image: "/metro.jpg",
+    image: "/image copy 8.png",
     flip: true,
     subtitle: "Smart City's Urban Backbone",
+    brochurePdf: "/Samridhhi_Trade_Park_Updated (1).pdf",
     description: [
       "EARTH-2 is a plotted development in Dholera, Gujarat, offering plots for residential and long-term investment purposes. With a focus on green surroundings, modern living and growing infrastructure, Greenz Dholera presents an opportunity to own land in one of India's emerging smart city regions and be part of its future development.",
     ],
@@ -319,6 +347,14 @@ export const projects: Project[] = [
     bottomBadge: "Dholera Special Investment Region (DSIR)",
     bottomCta: "Invest Today in Plots near Metro Corridor",
     ctaLabel: "VIEW PLOTS NEAR METRO CORRIDOR",
+    exploreImages: [
+      { src: "/metro.jpg",             label: "Samridhhi Site" },
+      { src: "/image copy 2.png",      label: "Project Overview" },
+      { src: "/image copy 3.png",      label: "Master Plan" },
+      { src: "/villas.png",            label: "Villa Plots" },
+      { src: "/smart-city.png",        label: "Smart City Zone" },
+      { src: "/way1.jpg",              label: "Road Connectivity" },
+    ],
     detailSections: [
       {
         heading: "EARTH-2  — Project Status (2026)",

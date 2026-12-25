@@ -8,23 +8,37 @@ const navLinks = [
   {
     label: "PROJECTS",
     children: [
-      { name: "GREENZ – Dholera", slug: "greenz-dholera" },
-      { name: "EARTH-2 Dholera", slug: "earth-2-dholera" },
-      { name: "EARTH-4 Dholera", slug: "earth-4-dholera" },
-      { name: "Samridhhi Dholera", slug: "samridhhi-dholera" }
+      { name: "GREENZ – Dholera", slug: "greenz-dholera", type: "project" },
+      { name: "EARTH-2 Dholera", slug: "earth-2-dholera", type: "project" },
+      { name: "EARTH-4 Dholera", slug: "earth-4-dholera", type: "project" },
+      { name: "Samridhhi Dholera", slug: "samridhhi-dholera", type: "project" }
     ],
   },
   {
     label: "DHOLERA ASSIST",
-    children: ["Investment Guide", "Site Visit", "Legal Support", "NRI Services"],
+    children: [
+      { name: "Investment Guide", slug: "assist", type: "anchor" },
+      { name: "Site Visit", slug: "assist", type: "anchor" },
+      { name: "Legal Support", slug: "assist", type: "anchor" },
+      { name: "NRI Services", slug: "assist", type: "anchor" }
+    ],
   },
   {
     label: "ABOUT US",
-    children: ["Our Story", "Leadership Team", "Awards & Recognition", "CSR"],
+    children: [
+      { name: "Our Story", slug: "about", type: "anchor" },
+      { name: "Leadership Team", slug: "about", type: "anchor" },
+      { name: "Awards & Recognition", slug: "about", type: "anchor" },
+      { name: "CSR", slug: "about", type: "anchor" }
+    ],
   },
   {
     label: "MEDIA",
-    children: ["News", "Press Releases", "Gallery", "Videos"],
+    children: [
+      { name: "News", slug: "news", type: "anchor" },
+      { name: "Gallery", slug: "gallery", type: "anchor" },
+      { name: "Videos", slug: "gallery", type: "anchor" }
+    ],
   },
 ];
 
@@ -71,7 +85,15 @@ export default function Header() {
                   {link.children.map((child: any) => (
                     <Link
                       key={typeof child === 'string' ? child : child.name}
-                      href={typeof child === 'string' ? "#" : `/projects/${child.slug}`}
+                      href={
+                        typeof child === 'string' 
+                          ? "#" 
+                          : child.type === "anchor"
+                            ? `/#${child.slug}`
+                             : child.type === "project"
+                               ? `/projects/${child.slug}`
+                               : "#"
+                       }
                       className="block px-4 py-2.5 text-xs text-[#1a1a1a] hover:bg-[#b8923e]/10 hover:text-[#b8923e] hover:pl-5 transition-all duration-200 font-bold tracking-wide border-l-2 border-transparent hover:border-[#b8923e]"
                     >
                       {typeof child === 'string' ? child : child.name}
@@ -135,7 +157,15 @@ export default function Header() {
                     {link.children.map((child: any) => (
                       <Link
                         key={typeof child === 'string' ? child : child.name}
-                        href={typeof child === 'string' ? "#" : `/projects/${child.slug}`}
+                        href={
+                          typeof child === 'string' 
+                            ? "#" 
+                            : child.type === "anchor"
+                              ? `/#${child.slug}`
+                                : child.type === "project"
+                                  ? `/projects/${child.slug}`
+                                  : "#"
+                          }
                         onClick={() => setMobileOpen(false)}
                         className="text-[#666666] text-sm font-inter hover:text-[#b8923e]"
                       >
