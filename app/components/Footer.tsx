@@ -14,13 +14,26 @@ const aboutLinks = [
   "Contact",
 ];
 
-const projectLinks = ["Latest Launches", "Ongoing Projects", "Completed Projects"];
+const projectLinks = [
+  { name: "GREENZ – Dholera", href: "/projects/greenz-dholera" },
+  { name: "EARTH-2 Dholera", href: "/projects/earth-2-dholera" },
+  { name: "EARTH-4 Dholera", href: "/projects/earth-4-dholera" },
+  { name: "Samridhhi Dholera", href: "/projects/samridhhi-dholera" },
+];
 
 const assistLinks = ["1% Payment Plan", "Broker Portal"];
 
-const mediaLinks = ["News", "Video", "Blog", "Investment", "Golden Visa", "FAQs"];
+const mediaLinks = ["News", "Video", "Blog", "Investment", "FAQs"];
 
-function FooterCol({ title, links }: { title: string; links: string[] }) {
+const mediaHrefs: Record<string, string> = {
+  "News": "/#news",
+  "Video": "/#gallery",
+  "Blog": "/#news",
+  "Investment": "/#assist",
+  "FAQs": "/#faqs",
+};
+
+function FooterCol({ title, links, hrefs }: { title: string; links: string[]; hrefs?: Record<string, string> }) {
   return (
     <div className="flex flex-col gap-3">
       <h4 className="text-[#b03570] text-[11px] font-bold tracking-[0.2em] uppercase mb-1 font-montserrat border-b border-[#b03570]/20 pb-2">
@@ -30,7 +43,7 @@ function FooterCol({ title, links }: { title: string; links: string[] }) {
         {links.map((link) => (
           <a
             key={link}
-            href="#"
+            href={hrefs?.[link] ?? "#"}
             className="text-[#444] text-[11px] font-semibold tracking-[0.05em] uppercase hover:text-[#b03570] hover:translate-x-1 transition-all duration-300 leading-tight font-inter"
           >
             {link}
@@ -52,7 +65,7 @@ export default function Footer() {
     <footer className="w-full bg-[#f8f5ed] font-sans border-t border-[#0d1b2e]/5">
 
       {/* ── Top section ── */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-10 pt-10 sm:pt-16 pb-8 sm:pb-12 flex flex-col lg:flex-row items-center lg:items-start justify-between gap-8 sm:gap-12 border-b border-[#0d1b2e]/10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-10 pt-5 sm:pt-8 pb-4 sm:pb-6 flex flex-col lg:flex-row items-center lg:items-start justify-between gap-4 sm:gap-6 border-b border-[#0d1b2e]/10">
         
         <div className="flex flex-col items-center lg:items-start gap-6 max-w-md">
           {/* Logo */}
@@ -133,9 +146,9 @@ export default function Footer() {
       {/* ── Main link grid ── */}
       <div className="max-w-7xl mx-auto px-4 sm:px-10 py-10 sm:py-16 grid grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-12 border-b border-[#0d1b2e]/10">
         <FooterCol title="About Us" links={aboutLinks} />
-        <FooterCol title="Projects" links={projectLinks} />
+        <FooterCol title="Projects" links={projectLinks.map(p => p.name)} hrefs={Object.fromEntries(projectLinks.map(p => [p.name, p.href]))} />
         <FooterCol title="Dholera Assist" links={assistLinks} />
-        <FooterCol title="Media" links={mediaLinks} />
+        <FooterCol title="Media" links={mediaLinks} hrefs={mediaHrefs} />
       </div>
 
       {/* ── Bottom bar ── */}

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProjectBySlug, projects } from "@/app/data/projects";
+import GalleryLightbox from "@/app/components/GalleryLightbox";
 
 export async function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -158,27 +159,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               Explore Plots in Dholera
             </h2>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
-            {project.exploreImages.map((img, idx) => (
-              <div
-                key={idx}
-                className="relative rounded-xl overflow-hidden shadow-md group"
-                style={{ aspectRatio: '4/3' }}
-              >
-                <Image
-                  src={img.src}
-                  alt={img.label}
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  sizes="(max-width: 640px) 50vw, 33vw"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                <div className="absolute bottom-0 left-0 right-0 p-3 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
-                  <span className="text-white text-xs font-semibold">{img.label}</span>
-                </div>
-              </div>
-            ))}
-          </div>
+          <GalleryLightbox images={project.exploreImages} />
         </div>
       )}
 

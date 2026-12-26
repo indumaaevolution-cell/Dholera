@@ -195,6 +195,43 @@ export const projects: Project[] = [
         ],
         highlight: " Own a piece of tomorrow with EARTH-2 Dholera. Explore premium land investment opportunities in a region shaped by modern infrastructure, emerging industries and future connectivity.",
       },
+
+                  {
+        heading: "Why Invest in Dholera SIR? ",
+        intro: "The Dholera Metro Rail is a planned rapid transit system that will serve the Dholera Special Investment Region, connecting it to Ahmedabad and key zones within the smart city.",
+        bullets: [
+          { bold: "Residential & Commercial Opportunities", rest: "— From homes to retail, offices and hospitality – a complete ecosystem." },
+          { bold: "Industrial & Business Growth", rest: "— Ideal for manufacturing, logistics, IT, renewable energy and more." },
+          { bold: "High Investment Returns", rest: "— Early mover advantage with strong long-term appreciation potential." },
+          { bold: "World-Class Infrastructure", rest: "— Planned urban development, smart utilities and modern industrial ecosystem." },
+        ],
+        highlight: "Metro rail connectivity is a major driver of real estate appreciation. Plots near planned metro corridors in Dholera are expected to see the highest value growth over the next decade.",
+      },
+
+
+
+      {
+        heading: "Earth-2 Dholera Connectivity & Impact",
+        intro: " Earth-2 Dholera offers an opportunity to invest in a rapidly developing region supported by modern infrastructure, emerging industrial hubs and planned transportation networks. Dholera's evolving connectivity is expected to enhance accessibility, economic activity and long-term real estate potential.",
+        subsections: [
+          {
+            subheading: "Key connectivity benefits:",
+            bullets: [
+              { bold: "Ahmedabad–Dholera Connectivity", rest: "— Improved accessibility through expressway infrastructure and proposed rail connectivity." },
+              { bold: "International Airport", rest: "— Enhanced regional and global connectivity through Dholera International Airport." },
+              { bold: "Seamless Internal Connectivity", rest: "—  Planned road networks connecting residential, commercial and industrial zones." },
+              { bold: "Long-Term Investment Potential:", rest: "— Infrastructure-led development offers opportunities for future land value appreciation." },
+              { bold: "Industrial & Economic Growth", rest: "— Emerging opportunities supported by semiconductor projects and industrial development." },
+            ],
+          },
+        ],
+        highlight: "Invest Today. Build Tomorrow.Indumaa Evolution brings you plotted investment opportunities in Dholera, designed for those seeking long-term growth in India's emerging smart city destination.",
+      },
+
+      
+
+
+
       {
         heading: "EARTH-2 Connectivity & Impact",
         intro: "The metro rail will drastically reduce travel time between Dholera and Ahmedabad, making the city accessible to lakhs of workers, businesses, and residents.",
@@ -348,39 +385,56 @@ export const projects: Project[] = [
     bottomCta: "Invest Today in Plots near Metro Corridor",
     ctaLabel: "VIEW PLOTS NEAR METRO CORRIDOR",
     exploreImages: [
-      { src: "/metro.jpg",             label: "Samridhhi Site" },
-      { src: "/image copy 2.png",      label: "Project Overview" },
-      { src: "/image copy 3.png",      label: "Master Plan" },
+      { src: "/image copy 11.png",             label: "Samridhhi Site" },
+      { src: "/image copy 12.png",      label: "Project Overview" },
+      { src: "/image copy 13.png",      label: "Master Plan" },
       { src: "/villas.png",            label: "Villa Plots" },
       { src: "/smart-city.png",        label: "Smart City Zone" },
       { src: "/way1.jpg",              label: "Road Connectivity" },
     ],
     detailSections: [
       {
-        heading: "EARTH-2  — Project Status (2026)",
+        heading: "About Us",
+        intro: " Samriddhi Trade Park is a thoughtfully planned commercial plotting project by Shivay Buildcon LLP, located at Zankhi, Survey No. 418, T.P. No. 6, Dholera, Gujarat.Designed to support modern businesses and investment opportunities, the project offers well-planned commercial plots suitable for entrepreneurs, business owners and investors looking to establish their presence in an emerging economic destination.",
+        bullets: [
+          { bold: "Strategic Location", rest: "— Located in Zankhi, Dholera, Gujarat." },
+          { bold: "Commercial Plots", rest: "— Thoughtfully planned spaces for commercial development." },
+          { bold: "Business Opportunities", rest: "— Potential for retail outlets, showrooms, offices and other commercial establishments, subject to permitted land use." },
+          { bold: "Future-Focused Development ", rest: "—Designed to meet evolving business requirements."},
+        ],
+        highlight: "Samriddhi Trade Park offers an opportunity to establish your business and become part of Dholera’s evolving commercial landscape.",
+      },
+
+            {
+        heading: "Why Invest in Dholera SIR? ",
         intro: "The Dholera Metro Rail is a planned rapid transit system that will serve the Dholera Special Investment Region, connecting it to Ahmedabad and key zones within the smart city.",
         bullets: [
-          { bold: "Total corridor length", rest: "— Approximately 110 km planned across multiple phases" },
-          { bold: "Phase 1 alignment", rest: "— Connecting Dholera Activation Area to major residential and industrial zones" },
-          { bold: "Integration", rest: "— Will connect with Ahmedabad Metro and national rail network" },
-          { bold: "Funding", rest: "— Central government backed under DMIC (Delhi Mumbai Industrial Corridor) project" },
+          { bold: "Residential & Commercial Opportunities", rest: "— From homes to retail, offices and hospitality – a complete ecosystem." },
+          { bold: "Industrial & Business Growth", rest: "— Ideal for manufacturing, logistics, IT, renewable energy and more." },
+          { bold: "High Investment Returns", rest: "— Early mover advantage with strong long-term appreciation potential." },
+          { bold: "World-Class Infrastructure", rest: "— Planned urban development, smart utilities and modern industrial ecosystem." },
         ],
         highlight: "Metro rail connectivity is a major driver of real estate appreciation. Plots near planned metro corridors in Dholera are expected to see the highest value growth over the next decade.",
       },
+
+
+
       {
-        heading: "EARTH-2 Connectivity & Impact",
-        intro: "The metro rail will drastically reduce travel time between Dholera and Ahmedabad, making the city accessible to lakhs of workers, businesses, and residents.",
+        heading: "Samridhhi Dholera Connectivity & Impact",
+        intro: " Samridhhi Dholera offers an opportunity to invest in a rapidly developing region supported by modern infrastructure, emerging industrial hubs and planned transportation networks. Dholera's evolving connectivity is expected to enhance accessibility, economic activity and long-term real estate potential.",
         subsections: [
           {
             subheading: "Key connectivity benefits:",
             bullets: [
-              { bold: "Ahmedabad to Dholera", rest: "— Under 45 minutes via metro" },
-              { bold: "Internal connectivity", rest: "— Residential, industrial, and commercial zones linked" },
-              { bold: "Airport integration", rest: "— Direct metro link to Dholera International Airport planned" },
+              { bold: "Ahmedabad–Dholera Connectivity", rest: "— Improved accessibility through expressway infrastructure and proposed rail connectivity." },
+              { bold: "International Airport", rest: "— Enhanced regional and global connectivity through Dholera International Airport." },
+              { bold: "Seamless Internal Connectivity", rest: "—  Planned road networks connecting residential, commercial and industrial zones." },
+              { bold: "Long-Term Investment Potential:", rest: "— Infrastructure-led development offers opportunities for future land value appreciation." },
+              { bold: "Industrial & Economic Growth", rest: "— Emerging opportunities supported by semiconductor projects and industrial development." },
             ],
           },
         ],
-        highlight: "This is why Indumaa Evolution recommends plots near the metro corridor — early investors in transit-oriented developments historically see 3x to 5x appreciation.",
+        highlight: "Invest Today. Build Tomorrow.Indumaa Evolution brings you plotted investment opportunities in Dholera, designed for those seeking long-term growth in India's emerging smart city destination.",
       },
       
     ],

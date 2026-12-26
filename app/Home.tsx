@@ -59,9 +59,10 @@ const highlights = [
 
 const gallery1Slides = [
   { label: "EXTERIOR", image: "/micro1.jpg" },
+  { label: "EXTERIOR", image: "/image copy 10.png" },
   { label: "ENTRANCE", image: "/page-1.jpg" },
   { label: "LIFESTYLE", image: "/way1.jpg" },
-  { label: "LIFESTYLE", image: "/airport_page-0001.jpg" },
+  { label: "LIFESTYLE", image: "/Dholera International Airport Poster.png" },
 ];
 
 export default function Home() {

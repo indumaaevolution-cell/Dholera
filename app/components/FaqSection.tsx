@@ -36,7 +36,7 @@ export default function FaqSection() {
   const toggle = (i: number) => setOpenIndex(openIndex === i ? null : i);
 
   return (
-    <section className="w-full bg-white font-sans py-10 sm:py-16 px-4 sm:px-6">
+    <section id="faqs" className="w-full bg-white font-sans py-10 sm:py-16 px-4 sm:px-6">
       <div className="max-w-4xl mx-auto">
 
         {/* Title */}
